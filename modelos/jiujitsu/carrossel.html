@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterD";font-weight:900;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+@font-face{font-family:"Inter";font-weight:700;src:url("file:///usr/share/fonts/opentype/inter/Inter-Bold.otf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0b1530}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;font-family:Inter}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.esc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,34,.55) 0%,rgba(6,14,34,0) 22%,rgba(6,14,34,0) 45%,rgba(6,14,34,.78) 72%,rgba(6,14,34,.95) 100%)}
+.marca{position:absolute;inset:0;background:linear-gradient(180deg,#ffffff 0%,#f3f5fb 22%,#c9d3ef 46%,#7f93d6 66%,#3553b8 86%,#13339c 100%)}
+.topo{position:absolute;top:52px;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between}
+.logos{display:flex;align-items:center;gap:22px}
+.logos .inst{height:78px}
+.logos .bzn{height:84px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 6px 20px rgba(0,0,0,.3)}
+.logos .sep{width:2px;height:58px;background:rgba(255,255,255,.55)}
+.cont{font-family:Inter;font-weight:600;font-size:26px;letter-spacing:.06em;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.3)}
+.H{font-family:InterD;font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:.92}
+.pill{display:inline-block;background:#1238b0;color:#fff;border-radius:18px;padding:6px 26px 14px;transform:rotate(-2deg)}
+.pillw{display:inline-block;background:#fff;color:#1238b0;border-radius:18px;padding:6px 26px 14px;transform:rotate(-2deg)}
+.base{position:absolute;left:64px;right:64px;bottom:96px}
+.tag{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:28px;letter-spacing:.12em;text-transform:uppercase;color:#9fd4ff;margin-bottom:22px}
+.tag:before{content:"";width:40px;height:4px;border-radius:2px;background:#7ac9ff}
+.sub{font-weight:500;font-size:36px;line-height:1.3;color:rgba(255,255,255,.92);margin-top:26px;max-width:900px}
+.seta{position:absolute;right:64px;bottom:96px;width:84px;height:84px;border-radius:50%;background:#fff;color:#1238b0;display:flex;align-items:center;justify-content:center;font:900 44px InterD;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.grid{position:absolute;left:60px;right:60px;top:430px;bottom:80px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid div{border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(10,30,90,.35);border:6px solid #fff;background:#ddd}
+.grid img{width:100%;height:100%;object-fit:cover}
+.navy{color:#11329b}
+</style></head><body><div class="s" id="s"></div>
+<script>
+const P=__FOTOS__, LI="__LOGO_INST__", LIA="__LOGO_INST_AZUL__", LB="__LOGO_BZN__", N=10;
+const topo=(n,azul)=>`<div class="topo"><div class="logos"><img class="inst" src="${azul?LIA:LI}"><span class="sep" style="${azul?'background:rgba(17,50,155,.35)':''}"></span><img class="bzn" src="${LB}"></div><span class="cont" style="${azul?'color:#11329b;background:rgba(17,50,155,.08);border-color:rgba(17,50,155,.25)':''}">${String(n).padStart(2,'0')}/${N}</span></div>`;
+const foto=(id,pos)=>`<img class="foto" src="${P[id]}" style="object-position:${pos||'50% 50%'}"><div class="esc"></div>`;
+const S={
+1:()=>foto(16,'50% 30%')+topo(1)+`<div class="base"><div class="tag">27 de novembro · BZN Team</div>
+   <div class="H" style="font-size:150px">Noite de</div><div class="H" style="font-size:150px;margin-top:6px"><span class="pill">Graduação</span></div>
+   <div class="sub" style="font-size:34px">Faixas, graus e muita emoção no tatame do Instituto Brasa Zona Norte.</div></div><div class="seta">→</div>`,
+2:()=>foto(17,'55% 40%')+topo(2)+`<div class="base"><div class="tag">A cerimônia</div>
+   <div class="H" style="font-size:92px">Cada faixa conta</div><div class="H" style="font-size:104px;margin-top:8px"><span class="pill">uma história</span></div>
+   <div class="sub">Disciplina, suor e dedicação, treino após treino.</div></div>`,
+3:()=>foto(19,'45% 40%')+topo(3)+`<div class="base"><div class="tag">Entrega de faixa</div>
+   <div class="H" style="font-size:108px">Um momento</div><div class="H" style="font-size:108px;margin-top:8px"><span class="pill">para sempre</span></div></div>`,
+4:()=>`<div class="marca"></div>`+topo(4,true)+`<div style="position:absolute;left:60px;right:60px;top:190px;text-align:center">
+   <div class="H navy" style="font-size:96px">Novos graus</div><div class="H" style="font-size:96px;margin-top:8px"><span class="pill">conquistados</span></div></div>
+   <div class="grid"><div><img src="${P[9]}" style="object-position:50% 45%"></div><div><img src="${P[13]}" style="object-position:50% 45%"></div>
+   <div><img src="${P[14]}" style="object-position:50% 45%"></div><div><img src="${P[15]}" style="object-position:50% 45%"></div></div>`,
+5:()=>foto(10,'50% 45%')+topo(5)+`<div class="base"><div class="tag">Para todas as idades</div>
+   <div class="H" style="font-size:100px">O tatame é</div><div class="H" style="font-size:100px;margin-top:8px"><span class="pill">para todos</span></div>
+   <div class="sub">Do kimono rosa à faixa preta: aqui todo mundo evolui junto.</div></div>`,
+6:()=>foto(8,'50% 40%')+topo(6)+`<div class="base"><div class="tag">Graduados</div>
+   <div class="H" style="font-size:108px">Orgulho da</div><div class="H" style="font-size:108px;margin-top:8px"><span class="pill">nossa equipe</span></div></div>`,
+7:()=>foto(20,'50% 55%')+topo(7)+`<div class="base"><div class="tag">Família BZN</div>
+   <div class="H" style="font-size:104px">Uma equipe que</div><div class="H" style="font-size:104px;margin-top:8px"><span class="pill">torce junto</span></div></div>`,
+8:()=>foto(5,'50% 50%')+topo(8)+`<div class="base"><div class="tag">Confraternização</div>
+   <div class="H" style="font-size:108px">Celebrar</div><div class="H" style="font-size:108px;margin-top:8px"><span class="pill">em família</span></div>
+   <div class="sub">Depois do tatame, a festa no Instituto.</div></div>`,
+9:()=>foto(6,'50% 45%')+topo(9)+`<div class="base"><div class="tag">Instituto Brasa Zona Norte</div>
+   <div class="H" style="font-size:112px">Juntos somos</div><div class="H" style="font-size:112px;margin-top:8px"><span class="pill">mais fortes</span></div></div>`,
+10:()=>`<div class="marca"></div>`+topo(10,true)+`<div style="position:absolute;left:60px;right:60px;top:300px;text-align:center">
+   <div class="H navy" style="font-size:118px">Parabéns,</div><div class="H" style="font-size:118px;margin-top:10px"><span class="pill">graduados!</span></div>
+   <div style="font:600 42px Inter;color:#11329b;margin-top:56px;line-height:1.3">Obrigado a todos que fizeram<br>essa noite acontecer.</div></div>
+   <div style="position:absolute;left:0;right:0;top:880px;text-align:center"><img src="${LB}" style="width:210px;border-radius:50%;box-shadow:0 0 0 5px #fff,0 16px 40px rgba(0,0,0,.25)"></div>
+   <div style="position:absolute;left:0;right:0;bottom:92px;text-align:center"><span style="display:inline-block;background:#fff;color:#11329b;font:900 46px InterD;text-transform:uppercase;border-radius:999px;padding:22px 54px 24px;box-shadow:0 10px 36px rgba(0,0,0,.25)">Quer treinar? Chama no direct</span></div>`
+};
+window.render=n=>{document.getElementById('s').innerHTML=S[n]();};
+</script></body></html>
