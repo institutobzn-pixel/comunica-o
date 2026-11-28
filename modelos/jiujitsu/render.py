@@ -3,7 +3,17 @@ import sys, json, pathlib
 from playwright.sync_api import sync_playwright
 HD, OUT = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); OUT.mkdir(parents=True, exist_ok=True)
 aqui = pathlib.Path(__file__).resolve().parent; M = aqui.parent.parent / "marca"
-fotos = {int(p.stem): p.as_uri() for p in HD.glob("*.png") if p.stem.isdigit()}
+from PIL import Image, ImageFilter
+# cada foto já no tamanho exato em que aparece no slide (Lanczos + nitidez final): o navegador não reamostra
+USO = {16: (1080, 1350, .5, .3), 17: (1080, 1350, .55, .4), 19: (1080, 1350, .45, .4), 10: (1080, 1350, .5, .45), 8: (1080, 1350, .5, .4),
+       20: (1080, 1350, .5, .55), 5: (1080, 1350, .5, .5), 6: (1080, 1350, .5, .45), 9: (457, 397, .5, .45), 13: (457, 397, .5, .45),
+       14: (457, 397, .5, .45), 15: (457, 397, .5, .45)}
+PREP = OUT / "_prep"; PREP.mkdir(exist_ok=True); fotos = {}
+for k, (W, H, px, py) in USO.items():
+    im = Image.open(HD / f"{k}.png").convert("RGB"); s = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    x0, y0 = round((im.width - W) * px), round((im.height - H) * py); im = im.crop((x0, y0, x0 + W, y0 + H))
+    im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=70, threshold=2)); f = PREP / f"{k}.png"; im.save(f); fotos[k] = f.as_uri()
 h = ((aqui / "carrossel.html").read_text().replace("__FOTOS__", json.dumps(fotos)).replace("__FUNDO__", (M / "fundo-story.png").as_uri())
      .replace("__LOGO_INST__", (M / "logo-branca.png").as_uri()).replace("__LOGO_INST_AZUL__", (M / "logo-azul.png").as_uri()).replace("__LOGO_BZN__", (M / "logo-bzn-team.png").as_uri()))
 pg_file = OUT / "_carrossel.html"; pg_file.write_text(h)
@@ -15,3 +25,4 @@ with sync_playwright() as p:
         pg.screenshot(path=str(OUT / f"slide-{n:02d}.png")); print("slide", n)
     b.close()
 pg_file.unlink()
+import shutil; shutil.rmtree(PREP)

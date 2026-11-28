@@ -29,7 +29,7 @@ def rostos(img, thr=0.6):
 
 def tom(img):
     lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB); L, A, B = cv2.split(lab)
-    L = cv2.createCLAHE(clipLimit=1.4, tileGridSize=(8, 8)).apply(L)
+    L = cv2.createCLAHE(clipLimit=1.8, tileGridSize=(8, 8)).apply(L)
     A = cv2.addWeighted(A, 0.85, np.full_like(A, 128), 0.15, 0); B = cv2.addWeighted(B, 0.85, np.full_like(B, 128), 0.15, 0)   # tira um pouco da cor amarelada
     o = cv2.cvtColor(cv2.merge([L, A, B]), cv2.COLOR_LAB2BGR)
     hsv = cv2.cvtColor(o, cv2.COLOR_BGR2HSV).astype(np.float32); hsv[..., 1] *= 1.08
@@ -42,17 +42,10 @@ for f in sorted(glob.glob(f"{IN}/*.jpg"), key=lambda p: int(os.path.basename(p).
     t0 = time.time(); img = cv2.imread(f); h, w = img.shape[:2]
     up = realcar.super_res(img); up = cv2.resize(up, (w * 2, h * 2), interpolation=cv2.INTER_AREA)
     lz = cv2.resize(img, (w * 2, h * 2), interpolation=cv2.INTER_LANCZOS4)
-    up = cv2.addWeighted(up, 0.8, lz, 0.2, 0)   # textura natural
-    lzs = cv2.addWeighted(lz, 1.6, cv2.GaussianBlur(lz, (0, 0), 2.0), -0.6, 0)   # original ampliado e nítido
+    up = cv2.addWeighted(up, 0.9, lz, 0.1, 0)
     fs = rostos(up); n = 0
-    for sc, box, pts in fs:   # rosto pequeno: fica o original (a IA trocava óculos/olhos)
-        if box[2] - box[0] >= 170: continue
-        cx, cy, bw, bh = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, (box[2] - box[0]) * 0.85, (box[3] - box[1]) * 0.9
-        m = np.zeros(up.shape[:2], np.float32); cv2.ellipse(m, (int(cx), int(cy)), (int(bw), int(bh)), 0, 0, 360, 1, -1)
-        m = cv2.GaussianBlur(m, (0, 0), bw * 0.25)[..., None] * 0.85
-        up = (up * (1 - m) + lzs * m).clip(0, 255).astype(np.uint8)
-    for sc, box, pts in fs:
-        if box[2] - box[0] >= 170: up = codeformer(up, pts, w=0.95, blend=0.4); n += 1   # só rostos grandes: nos pequenos a IA inventa detalhes
+    for sc, box, pts in fs:   # todos os rostos com CodeFormer (fidelidade 0.7: nítido e bonito, mantendo a pessoa e os óculos)
+        if box[2] - box[0] >= 40: up = codeformer(up, pts, w=0.7, blend=0.85); n += 1
     up = tom(up)
     cv2.imwrite(f"{OUT}/{nome[:-4]}.png", up); print(nome, up.shape, "rostos", len(fs), "realçados", n, f"{time.time() - t0:.0f}s", flush=True)
 print("FOTOS OK")
