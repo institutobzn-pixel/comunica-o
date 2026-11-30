@@ -1,4 +1,4 @@
-"""Story do encerramento do curso Gestão Financeira para Empreendedores (~28 s, 1080x1920).
+"""Story do encerramento do curso Gestão Financeira para Empreendedores (~24 s, 1080x1920; só a fala da professora, sem música, para pôr a música no Instagram).
 Uso: python3 montar.py <pasta_trabalho com src/ e ov/> <saida.mp4>"""
 import sys, os, subprocess, wave, numpy as np
 W = sys.argv[1]; OUT = os.path.abspath(sys.argv[2]); os.chdir(W); os.makedirs("seg", exist_ok=True)
@@ -6,14 +6,17 @@ def run(a): subprocess.run(a, check=True)
 COR = "eq=contrast=1.06:saturation=1.12:gamma=0.97,unsharp=5:5:0.4"
 # (clipe, início, fim, overlay, fala do próprio clipe [(ini,fim)], legendas [(ini,fim,texto)])
 SEG = [
- ("1490", 0.3, 4.3, "abertura", None, []),
- ("1491", 0.2, 5.4, "nome", None, []),
- ("1492", 0.5, 4.0, "lab_turma", None, []),
- ("1493", 1.0, 4.5, None, None, []),
- ("1505", 1.9, 5.75, "lab_aprender", [(1.9, 5.75)], [(1.95, 5.75, "Disciplina e separação são os pilares que mantêm a reserva.")]),
- ("1495", 0.0, 2.4, None, None, []),
- ("FIM", 0, 4.5, "fim", None, []),
+ ("1490", 0.3, 4.0, "abertura", None, []),
+ ("1491", 0.2, 4.6, "nome", None, []),
+ ("1495", 0.0, 4.0, None, None, []),          # aqui começa a fala da professora (continua por cima das próximas cenas)
+ ("1492", 0.5, 4.6, "lab_turma", None, []),
+ ("1505", 0.0, 4.35, "lab_aprender", None, []),
+ ("1493", 1.0, 4.0, None, None, []),
 ]
+# fala completa da professora (clipe 1495), começando no 3º trecho
+FALA = ("1495", 0.0, 12.45)
+LEG = [(0.0, 2.3, "Então, quanto mais se deixa o dinheiro,"), (2.86, 5.22, "mais juros eles vão te pagar."),
+       (6.22, 8.34, "Mas, para reserva de emergência,"), (8.74, 12.3, "a gente vai fazer algo para reservar no próximo dia.")]
 t = 0.0; partes = []; falas = []; amb = []; legs = []; ovs = []
 for k, (f, a, b, ov, fl, lg) in enumerate(SEG):
     d = round(b - a, 3); o = f"seg/s{k:02d}.mp4"
@@ -29,6 +32,8 @@ for k, (f, a, b, ov, fl, lg) in enumerate(SEG):
     if ov: ovs.append((ov, t, t + d))
     partes.append(o); t += d
 END = round(t, 3); print("duração", END)
+t_fala = round(sum(b - a for _, a, b, *_ in SEG[:2]), 3)
+falas = [(FALA[0], FALA[1], FALA[2], t_fala)]; legs = [(t_fala + a, t_fala + b, txt) for a, b, txt in LEG]
 open("seg/l.txt", "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in partes))
 run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "seg/l.txt", "-c", "copy", "seg/base.mp4"])
 SR = 48000
@@ -57,21 +62,16 @@ Style: L,Inter Display SemiBold,56,&H00FFFFFF,&H00FFFFFF,&H5A2A1408,&H00000000,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-""" + "".join(f"Dialogue: 0,{ts(a)},{ts(b)},L,,0,0,0,,{{\\fad(120,100)}}“{txt}”\n" for a, b, txt in legs))
-run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "trilha.py"), "seg/trilha.wav", str(END)])
+""" + "".join(f"Dialogue: 0,{ts(a)},{ts(b)},L,,0,0,0,,{{\\fad(120,100)}}{txt}\n" for a, b, txt in legs))
 ins = ["-i", "seg/base.mp4"]; fg = []; cur = "[0:v]"; i = 1
 for nome, a, b in ovs:
     ins += ["-loop", "1", "-t", f"{b - a:.3f}", "-i", f"ov/{nome}.png"]; fo = 0.01 if nome == "fim" else 0.3
     fg.append(f"[{i}:v]format=rgba,fade=in:st=0:d={fo}:alpha=1,fade=out:st={max(0, b - a - 0.25):.3f}:d=0.25:alpha=1,setpts=PTS+{a:.3f}/TB[o{i}]")
     fg.append(f"{cur}[o{i}]overlay=eof_action=pass[v{i}]"); cur = f"[v{i}]"; i += 1
-fim_t = [a for n, a, b in ovs if n == "fim"][0]
-ins += ["-loop", "1", "-i", "ov/logos.png"]; fg.append(f"{cur}[{i}:v]overlay=enable='lt(t,{fim_t:.3f})'[vl]"); cur = "[vl]"; i += 1
+ins += ["-loop", "1", "-i", "ov/logos.png"]; fg.append(f"{cur}[{i}:v]overlay[vl]"); cur = "[vl]"; i += 1
 fg.append(f"{cur}ass=seg/leg.ass:fontsdir=/usr/share/fonts/opentype/inter,fade=in:st=0:d=0.3,fade=out:st={END - 0.4:.3f}:d=0.4,trim=0:{END},format=yuv420p[vout]")
-iv, ia, im = i, i + 1, i + 2; ins += ["-i", "seg/voz.wav", "-i", "seg/amb.wav", "-i", "seg/trilha.wav"]
-fg.append(f"[{iv}:a]aformat=channel_layouts=stereo,acompressor=threshold=-22dB:ratio=3:attack=5:release=150:makeup=3,asplit=2[vz][key]")
-fg.append(f"[{ia}:a]aformat=channel_layouts=stereo[am]")
-fg.append(f"[{im}:a]volume=1.3[mu];[mu][key]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[mud]")
-fg.append(f"[vz][am][mud]amix=inputs=3:normalize=0,alimiter=limit=0.89,atrim=0:{END}[aout]")
+iv = i; ins += ["-i", "seg/voz.wav"]
+fg.append(f"[{iv}:a]aformat=channel_layouts=stereo,acompressor=threshold=-22dB:ratio=3:attack=5:release=150:makeup=3,equalizer=f=3000:t=q:w=1.2:g=2,alimiter=limit=0.89,atrim=0:{END}[aout]")
 run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", str(END),
      "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT + ".tmp.mp4"])
 run(["ffmpeg", "-v", "error", "-y", "-i", OUT + ".tmp.mp4", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT])
