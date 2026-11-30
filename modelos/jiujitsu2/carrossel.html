@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterD";font-weight:700;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-Bold.otf")}
+@font-face{font-family:"InterD";font-weight:800;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf")}
+@font-face{font-family:"Inter";font-weight:400;src:url("file:///usr/share/fonts/opentype/inter/Inter-Regular.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+:root{--azul:#1238b0;--navy:#0d2266;--claro:#f4f6fb;--cinza:#5b6478}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter;background:var(--claro);color:var(--navy)}
+.topo{position:absolute;top:44px;left:60px;right:60px;height:84px;display:flex;align-items:center;justify-content:space-between}
+.logos{display:flex;align-items:center;gap:20px}
+.logos .inst{height:64px}.logos .bzn{height:70px;border-radius:50%}
+.logos .sep{width:1.5px;height:46px;background:currentColor;opacity:.25}
+.cont{font:600 22px Inter;letter-spacing:.08em;opacity:.55}
+.foto{position:absolute;left:60px;top:150px;width:960px;height:960px;border-radius:28px;overflow:hidden;box-shadow:0 22px 50px rgba(13,34,102,.18)}
+.foto img{width:100%;height:100%;display:block}
+.txt{position:absolute;left:64px;right:64px;top:1146px}
+.tag{font:600 21px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--azul);display:flex;align-items:center;gap:12px}
+.tag:before{content:"";width:30px;height:3px;border-radius:2px;background:var(--azul)}
+.tit{font:700 54px/1.08 InterD;letter-spacing:-.015em;margin-top:12px}
+.sub{font:400 27px/1.4 Inter;color:var(--cinza);margin-top:8px}
+.grid{position:absolute;left:60px;top:150px;width:960px;height:960px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid div{border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(13,34,102,.16)}
+.grid img{width:100%;height:100%;display:block}
+/* capa */
+.capa{background:#0b1530;color:#fff}
+.capa .bg{position:absolute;inset:0;width:100%;height:100%}
+.capa .esc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,40,.55) 0%,rgba(7,16,40,0) 20%,rgba(7,16,40,0) 50%,rgba(7,16,40,.82) 75%,rgba(7,16,40,.96) 100%)}
+.capa .txt{top:auto;bottom:100px}
+.capa .tag{color:#9fd0ff}.capa .tag:before{background:#9fd0ff}
+.capa .tit{font-size:84px;font-weight:800;letter-spacing:-.025em;margin-top:16px}
+.capa .tit span{color:#9fd0ff}
+.capa .sub{color:rgba(255,255,255,.88);font-size:30px;margin-top:16px;max-width:720px}
+.capa .seta{position:absolute;right:64px;bottom:108px;font:500 24px Inter;color:rgba(255,255,255,.85);display:flex;gap:10px;align-items:center}
+/* final */
+.fim{background:linear-gradient(180deg,#ffffff 0%,#eef2fb 35%,#c7d3f1 62%,#5f78cf 84%,#1d3aa6 100%)}
+.fim .c{position:absolute;left:80px;right:80px;text-align:center}
+</style></head><body><div id="s"></div>
+<script>
+const P=__FOTOS__, LI="__LOGO_INST__", LIA="__LOGO_INST_AZUL__", LB="__LOGO_BZN__", N=10;
+const topo=(n,branco)=>`<div class="topo" style="color:${branco?'#fff':'var(--navy)'}"><div class="logos"><img class="inst" src="${branco?LI:LIA}"><span class="sep"></span><img class="bzn" src="${LB}" style="${branco?'box-shadow:0 0 0 3px #fff':''}"></div><span class="cont">${String(n).padStart(2,'0')} / ${N}</span></div>`;
+const foto=(n,id,tag,tit,sub)=>`<div class="s">${topo(n)}<div class="foto"><img src="${P[id]}"></div><div class="txt"><div class="tag">${tag}</div><div class="tit">${tit}</div>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
+const S={
+1:()=>`<div class="s capa"><img class="bg" src="${P.capa}"><div class="esc"></div>${topo(1,true)}<div class="txt"><div class="tag">BZN Team Jiu Jitsu · 27.11.2026</div>
+   <div class="tit">Noite de<br><span>Graduação</span></div><div class="sub">Um momento especial no tatame do Instituto Brasa Zona Norte.</div></div><div class="seta">arraste →</div></div>`,
+2:()=>foto(2,38,'A turma','Juntos no tatame','Alunos e professores reunidos para celebrar cada conquista.'),
+3:()=>foto(3,39,'A cerimônia','Cada faixa conta uma história','Disciplina e dedicação, treino após treino.'),
+4:()=>foto(4,41,'Momentos que marcam','Emoção em cada entrega','Uma noite para guardar na memória.'),
+5:()=>foto(5,40,'Entrega de grau','O esforço reconhecido','Cada grau é fruto de persistência no tatame.'),
+6:()=>`<div class="s">${topo(6)}<div class="grid"><div><img src="${P[34]}"></div><div><img src="${P[35]}"></div><div><img src="${P[36]}"></div><div><img src="${P[37]}"></div></div>
+   <div class="txt"><div class="tag">Novos graus</div><div class="tit">As conquistas da noite</div><div class="sub">Parabéns a cada aluno pela evolução.</div></div></div>`,
+7:()=>foto(7,32,'Para todas as idades','Do kimono rosa à faixa preta','No jiu-jitsu, todo mundo evolui junto.'),
+8:()=>foto(8,27,'Confraternização','Celebrar em família','Depois do tatame, a festa no Instituto.'),
+9:()=>foto(9,28,'Instituto Brasa Zona Norte','Juntos somos mais fortes','Obrigado a todos que fizeram essa noite acontecer.'),
+10:()=>`<div class="s fim">${topo(10)}
+   <div class="c" style="top:250px"><img src="${LB}" style="width:230px;border-radius:50%;box-shadow:0 18px 44px rgba(13,34,102,.25)"></div>
+   <div class="c" style="top:540px"><div class="tag" style="justify-content:center">BZN Team Jiu Jitsu</div>
+     <div style="font:800 80px/1.05 InterD;letter-spacing:-.025em;margin-top:18px;color:var(--navy)">Parabéns,<br>graduados!</div>
+     <div style="font:400 30px/1.45 Inter;color:#33406a;margin-top:26px">Que cada faixa conquistada seja o começo<br>de novos desafios dentro e fora do tatame.</div></div>
+   <div class="c" style="bottom:110px"><span style="display:inline-block;background:#fff;color:var(--azul);font:600 30px Inter;border-radius:999px;padding:22px 46px;box-shadow:0 12px 34px rgba(0,0,0,.18)">Quer treinar com a gente? Chama no direct</span></div></div>`
+};
+window.render=n=>{document.getElementById('s').innerHTML=S[n]();};
+</script></body></html>
