@@ -38,7 +38,7 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .fim .c{position:absolute;left:80px;right:80px;text-align:center}
 </style></head><body><div id="s"></div>
 <script>
-const P=__FOTOS__, LI="__LOGO_INST__", LIA="__LOGO_INST_AZUL__", LB="__LOGO_BZN__", N=10;
+const P=__FOTOS__, LI="__LOGO_INST__", LIA="__LOGO_INST_AZUL__", LB="__LOGO_BZN__", N=9;
 const topo=(n,branco)=>`<div class="topo" style="color:${branco?'#fff':'var(--navy)'}"><div class="logos"><img class="inst" src="${branco?LI:LIA}"><span class="sep"></span><img class="bzn" src="${LB}" style="${branco?'box-shadow:0 0 0 3px #fff':''}"></div><span class="cont">${String(n).padStart(2,'0')} / ${N}</span></div>`;
 const foto=(n,id,tag,tit,sub)=>`<div class="s">${topo(n)}<div class="foto"><img src="${P[id]}"></div><div class="txt"><div class="tag">${tag}</div><div class="tit">${tit}</div>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
 const S={
@@ -50,10 +50,9 @@ const S={
 5:()=>foto(5,40,'Entrega de grau','O esforço reconhecido','Cada grau é fruto de persistência no tatame.'),
 6:()=>`<div class="s">${topo(6)}<div class="grid"><div><img src="${P[34]}"></div><div><img src="${P[35]}"></div><div><img src="${P[36]}"></div><div><img src="${P[37]}"></div></div>
    <div class="txt"><div class="tag">Novos graus</div><div class="tit">As conquistas da noite</div><div class="sub">Parabéns a cada aluno pela evolução.</div></div></div>`,
-7:()=>foto(7,32,'Para todas as idades','Do kimono rosa à faixa preta','No jiu-jitsu, todo mundo evolui junto.'),
-8:()=>foto(8,27,'Confraternização','Celebrar em família','Depois do tatame, a festa no Instituto.'),
-9:()=>foto(9,28,'Instituto Brasa Zona Norte','Juntos somos mais fortes','Obrigado a todos que fizeram essa noite acontecer.'),
-10:()=>`<div class="s fim">${topo(10)}
+7:()=>foto(7,27,'Confraternização','Celebrar em família','Depois do tatame, a festa no Instituto.'),
+8:()=>foto(8,28,'Instituto Brasa Zona Norte','Juntos somos mais fortes','Obrigado a todos que fizeram essa noite acontecer.'),
+9:()=>`<div class="s fim">${topo(9)}
    <div class="c" style="top:250px"><img src="${LB}" style="width:230px;border-radius:50%;box-shadow:0 18px 44px rgba(13,34,102,.25)"></div>
    <div class="c" style="top:540px"><div class="tag" style="justify-content:center">BZN Team Jiu Jitsu</div>
      <div style="font:800 80px/1.05 InterD;letter-spacing:-.025em;margin-top:18px;color:var(--navy)">Parabéns,<br>graduados!</div>
