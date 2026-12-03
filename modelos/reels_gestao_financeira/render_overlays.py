@@ -7,7 +7,7 @@ f = OUT / "_o.html"; f.write_text(h)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium"); pg = b.new_page(viewport={"width": 1080, "height": 1920})
     pg.goto(f.as_uri()); pg.evaluate("document.fonts.ready")
-    for n in ["logos", "hook", "curso", "nome", "p_turma", "p_reserva", "p_plan", "p_decisao", "p_org", "fim"]:
+    for n in ["logos", "hook", "curso", "nome", "p_turma", "p_reserva", "p_plan", "p_decisao", "p_org", "nome_martin", "nome_marcia", "foto", "fim"]:
         pg.evaluate(f"render('{n}')"); pg.wait_for_load_state("networkidle"); pg.wait_for_timeout(300)
         pg.screenshot(path=str(OUT / f"{n}.png"), omit_background=(n != "fim")); print(n)
     b.close()
