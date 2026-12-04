@@ -21,7 +21,8 @@ E = [
     ("1495", 0.0, 4.4, None, False, None),        # começa a fala da professora (segue por cima das 2 cenas seguintes)
     ("1492", 0.5, 5.0, "p_turma", False, None),
     ("1505", 0.0, 5.6, "p_reserva", False, None),
-    ("dep1", 0.3, 34.4, "nome_martin", True, 5.5),  # depoimento inteiro
+    ("dep1", 0.3, 19.4, "nome_martin", True, 5.5),  # depoimento (sem o trecho "aprendi muito, cresci bastante...")
+    ("dep1", 25.3, 34.4, None, True, None, 0.3),    # continua em "Então foi com essa ideia..." com fusão curtinha
     ("1136", 0.5, 3.9, "p_plan", False, None),
     ("dep2", 0.0, 32.3, "nome_marcia", True, 5.5),  # depoimento inteiro
     ("FOTO", 0, 5.6, "foto", False, None),
@@ -30,8 +31,9 @@ E = [
 FIX = {"Jusceli,": "Jusseli,", "Juscelia,": "Jusseli,", "Jusceli": "Jusseli", "Juscelia": "Jusseli"}
 PAL = json.load(open("palavras_dep.json"))
 t = 0.0; partes = []; ovs = []; audios = []; legs = []
+XS = [e[6] if len(e) > 6 else X for e in E]   # duração da transição que ENTRA em cada cena
 starts = []
-for k, (f, a, b, ov, aud, odur) in enumerate(E):
+for k, (f, a, b, ov, aud, odur, *_r) in enumerate(E):
     z = 1.0
     d = round(b - a, 3); o = f"seg3/s{k:02d}.mp4"
     if f == "FIM":
@@ -49,7 +51,7 @@ for k, (f, a, b, ov, aud, odur) in enumerate(E):
         run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", arq(f), "-vf",
              f"fps=30,{COR}{zf},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,{q},format=yuv420p", "-an", "-c:v", "libx264", "-crf", "16", "-preset", "fast", o])
     starts.append(t)
-    if ov: ovs.append([ov, t + (0 if k == 0 else X * 0.5), t + (odur if odur else d - X * 0.5)])
+    if ov: ovs.append([ov, t + (0 if k == 0 else XS[k] * 0.5), t + (odur if odur else d - X * 0.5)])
     if f == PROF[0] and k == 3:
         audios.append((PROF[0], PROF[1], PROF[2], t))
         legs += [(t + la, t + lb, tx) for la, lb, tx in PROF_LEG]
@@ -69,13 +71,13 @@ for k, (f, a, b, ov, aud, odur) in enumerate(E):
                 a0, _, t0 = legs[k2 - 1]; _, b1, t1 = legs[k2]; legs[k2 - 1:k2 + 1] = [(a0, b1, t0 + " " + t1)]
             else: k2 += 1
         legs[n0:] = [(a0, b0, tx.replace("da Instituto", "do Instituto")) for a0, b0, tx in legs[n0:]]
-    partes.append(o); t += d - (X if k < len(E) - 1 else 0)
+    partes.append(o); t += d - (XS[k + 1] if k < len(E) - 1 else 0)
 END = round(t, 3); print("duração", END)
 xin = []; xf = []
 for k, p in enumerate(partes): xin += ["-i", p]; xf.append(f"[{k}:v]settb=AVTB,fps=30,format=yuv420p,setsar=1[p{k}]")
 cur = "[p0]"
 for k in range(1, len(partes)):
-    xf.append(f"{cur}[p{k}]xfade=transition=fade:duration={X}:offset={starts[k]:.3f}[x{k}]"); cur = f"[x{k}]"
+    xf.append(f"{cur}[p{k}]xfade=transition=fade:duration={XS[k]}:offset={starts[k]:.3f}[x{k}]"); cur = f"[x{k}]"
 run(["ffmpeg", "-v", "error", "-y", *xin, "-filter_complex", ";".join(xf), "-map", cur, "-c:v", "libx264", "-crf", "15", "-preset", "fast", "-r", "30", "seg3/base.mp4"])
 SR = 48000; vz = np.zeros(int((END + 1) * SR), np.float32); cache = {}
 for f, a, b, tt in audios:
