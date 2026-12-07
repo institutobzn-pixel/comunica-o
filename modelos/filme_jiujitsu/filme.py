@@ -72,7 +72,7 @@ B = [
  dict(tipo="voz", ato=3, falas=[("marcos", 19.85, 26.95)], nome=None, ov=[("grad", 0.3, 3.4)],
       planos=[(L("roxa", 0.4), 3.6), (FOTO(39, "fill", 1), None)], folga=0.3),
  dict(tipo="montagem", planos=[(FOTO(40, "fill", -1), 2.0), (FOTO(41, "fill", 1), 2.0), (L("roxa", 2.6), 2.4)]),
- dict(tipo="voz", falas=[("longo", 94.45, 97.08), ("longo", 104.95, 106.85)], nome=None,
+ dict(tipo="voz", falas=[("longo", 94.45, 97.30, False), ("longo", 104.95, 106.85)], nome=None,
       planos=[(L("roda", 4.6), None)], folga=0.35),
  dict(tipo="voz", falas=[("gabriel", 42.55, 46.45)], nome=None,
       planos=[(FOTO(37, "fill", 1), None)], folga=0.3),
@@ -82,7 +82,7 @@ B = [
  dict(tipo="montagem", planos=[(FOTO(30, "fit", 1), 6.6)], ov=[("fim1", 0.2, 2.35), ("fim2", 2.35, 4.45), ("fim3", 4.45, 6.6)]),
  dict(tipo="montagem", planos=[("CARTAO", 4.4)], ov=[]),
 ]
-FIX = {"Jiu -Jitsu": "Jiu-Jitsu", "do Instituto do BZN": "do Instituto, do BZN"}
+FIX = {"Jiu -Jitsu": "Jiu-Jitsu", "do Instituto do BZN": "do Instituto, do BZN", "o pessoal e.": "o pessoal."}
 
 t = 0.0; planos = []; falas = []; ovs = []; legs = []; atos = {1: 0.0}; amb = []
 for bk in B:
@@ -91,7 +91,7 @@ for bk in B:
     if bk["tipo"] == "montagem":
         for spec, d in bk["planos"]: planos.append((spec, d)); t += d
     else:
-        segs = [(q, snap(q, a), snap(q, b)) for q, a, b in bk["falas"]]
+        segs = [(f[0], f[1], f[2]) if len(f) > 3 and f[3] is False else (f[0], snap(f[0], f[1]), snap(f[0], f[2])) for f in bk["falas"]]
         tt = t0; for_leg = []
         for q, a, b in segs:
             falas.append((q, a, b, tt)); for_leg.append((q, a, b, tt)); tt += (b - a) + 0.12
@@ -180,7 +180,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: L,Inter Display SemiBold,54,&H00FFFFFF,&H00FFFFFF,&H64000000,&H96000000,0,0,0,0,100,100,0.5,0,1,0,2.5,2,110,110,470,1
+Style: L,Inter Display SemiBold,52,&H00FFFFFF,&H00FFFFFF,&H78000814,&H00000000,0,0,0,0,100,100,0.3,0,3,13,0,2,110,110,470,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
