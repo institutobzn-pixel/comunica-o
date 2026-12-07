@@ -21,8 +21,8 @@ E = [
     ("1495", 0.0, 4.4, None, False, None),        # começa a fala da professora (segue por cima das 2 cenas seguintes)
     ("1492", 0.5, 5.0, "p_turma", False, None),
     ("1505", 0.0, 5.6, "p_reserva", False, None),
-    ("dep1", 0.3, 34.4, "nome_martin", True, 5.5),  # depoimento inteiro (cortes só quando a equipe pedir)
-    ("1136", 0.5, 3.9, "p_plan", False, None),
+    ("dep1", 0.3, 21.36, "nome_martin", True, 5.5),  # Martin fala até "...cresci bastante." (pedido da equipe)
+    ("1136", 0.5, 4.4, "p_plan", False, None, 1.0),   # passagem tranquila (fusão mais longa)
     ("dep2", 0.0, 32.3, "nome_marcia", True, 5.5),  # depoimento inteiro
     ("FOTO", 0, 5.6, "foto", False, None),
     ("FIM", 0, 4.4, "fim", False, None),
@@ -70,6 +70,8 @@ for k, (f, a, b, ov, aud, odur, *_r) in enumerate(E):
                 a0, _, t0 = legs[k2 - 1]; _, b1, t1 = legs[k2]; legs[k2 - 1:k2 + 1] = [(a0, b1, t0 + " " + t1)]
             else: k2 += 1
         legs[n0:] = [(a0, b0, tx.replace("da Instituto", "do Instituto")) for a0, b0, tx in legs[n0:]]
+        if legs[n0:] and legs[-1][2][-1:] not in ".!?":   # frase final do trecho termina com ponto
+            a0, b0, tx = legs[-1]; legs[-1] = (a0, b0, tx.rstrip(",") + ".")
     partes.append(o); t += d - (XS[k + 1] if k < len(E) - 1 else 0)
 END = round(t, 3); print("duração", END)
 xin = []; xf = []
@@ -83,7 +85,7 @@ for f, a, b, tt in audios:
     if f not in cache:
         r = subprocess.run(["ffmpeg", "-v", "error", "-i", arq(f), "-ac", "1", "-ar", str(SR), "-af", "highpass=f=90,afftdn=nf=-28,dynaudnorm=f=200:g=11", "-f", "f32le", "-"], capture_output=True, check=True).stdout
         cache[f] = np.frombuffer(r, np.float32)
-    x = cache[f][int(a * SR):int(b * SR)].copy(); n = int((.25 if f.startswith("dep") else .03) * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+    x = cache[f][int(a * SR):int(b * SR)].copy(); n = int((.25 if f.startswith("dep") else .03) * SR); n2 = int(.08 * SR); x[:n] *= np.linspace(0, 1, n); x[-n2:] *= np.linspace(1, 0, n2)
     s = int(tt * SR); vz[s:s + len(x)] += x[:len(vz) - s]
 vz = vz / (np.abs(vz).max() + 1e-6) * 0.9
 o = wave.open("seg3/voz.wav", "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((vz * 32767).astype(np.int16).tobytes()); o.close()
