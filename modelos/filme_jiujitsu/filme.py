@@ -116,13 +116,13 @@ for bk in B:
             if legs and legs[-1][2][-1:] not in ".!?": legs[-1][2] = legs[-1][2].rstrip(",") + "."
     for nome, a_, b_ in bk.get("ov", []): ovs.append((nome, t0 + a_, t0 + b_))
 END = round(t, 3); atos["fim"] = END
-for L_ in legs:
-    for k_, v_ in FIX.items(): L_[2] = L_[2].replace(k_, v_)
 k = 1
 while k < len(legs):   # palavra solta junta com a anterior
     if len(legs[k][2]) <= 9 and legs[k][0] - legs[k - 1][1] < 0.25 and legs[k - 1][2][-1:] not in ".!?":
         legs[k - 1][1] = legs[k][1]; legs[k - 1][2] += " " + legs[k][2]; del legs[k]
     else: k += 1
+for L_ in legs:
+    for k_, v_ in FIX.items(): L_[2] = L_[2].replace(k_, v_)
 print("duração", END, "atos", {k: round(v, 1) for k, v in atos.items()})
 
 # ---------- renderiza planos e junta com fusões suaves ----------
