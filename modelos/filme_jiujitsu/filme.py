@@ -31,17 +31,31 @@ def snap(src, t, janela=0.18):
 # ---------- planos (cada um vira um arquivo 1080x1920 30fps) ----------
 def plano(o, spec, dur):
     k = spec[0]
-    if k == "foto":
+    if k == "foto":   # zoom lento SUAVE (subpixel, quadro a quadro) — sem tremer
+        import cv2
         _, nome, modo, zdir = spec; n = int(round(dur * 30)) + 1
-        z = f"1.0+0.07*on/{n}" if zdir > 0 else f"1.07-0.07*on/{n}"
+        img = cv2.imread(f"src/f{nome}.jpg"); h0, w0 = img.shape[:2]
         if modo == "fill":
-            fc = (f"[0:v]scale=-2:2160:flags=lanczos,crop=1216:2160,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps=30,{GRADE},format=yuv420p[v]")
+            alvo = (1080, 1920); s0 = max(1080 / w0, 1920 / h0)
         else:
-            fc = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=34:3,eq=brightness=-0.2:saturation=0.9[bg];"
-                  f"[0:v]scale=2160:-2:flags=lanczos,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1080x1080:fps=30,{GRADE}[fg];"
-                  f"[bg][fg]overlay=0:420,format=yuv420p[v]")
-        run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{dur + 0.1:.3f}", "-i", f"src/f{nome}.jpg", "-filter_complex", fc, "-map", "[v]",
-             "-t", f"{dur:.3f}", "-r", "30", "-c:v", "libx264", "-crf", "15", "-preset", "fast", o]); return
+            alvo = (1080, 1080); s0 = 1080 / w0
+            bg = cv2.resize(img, (int(w0 * 1920 / h0), 1920), interpolation=cv2.INTER_AREA)[:, :1080] if w0 * 1920 / h0 >= 1080 else cv2.resize(img, (1080, 1920))
+            x0 = (bg.shape[1] - 1080) // 2 if bg.shape[1] > 1080 else 0
+            bg = cv2.resize(img, None, fx=max(1080 / w0, 1920 / h0), fy=max(1080 / w0, 1920 / h0), interpolation=cv2.INTER_AREA)
+            by, bx = (bg.shape[0] - 1920) // 2, (bg.shape[1] - 1080) // 2
+            bg = cv2.GaussianBlur(bg[by:by + 1920, bx:bx + 1080], (0, 0), 30); bg = (bg * 0.55).astype(np.uint8)
+        pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1080x1920", "-r", "30", "-i", "-",
+                               "-vf", f"{GRADE},format=yuv420p", "-c:v", "libx264", "-crf", "15", "-preset", "fast", o], stdin=subprocess.PIPE)
+        for i in range(n):
+            p = i / max(1, n - 1); p = p * p * (3 - 2 * p)          # suavização (ease in-out)
+            z = 1.0 + 0.06 * p if zdir > 0 else 1.06 - 0.06 * p
+            sc = s0 * z; cx, cy = w0 / 2, h0 / 2
+            M = np.float32([[sc, 0, alvo[0] / 2 - sc * cx], [0, sc, alvo[1] / 2 - sc * cy]])
+            fr = cv2.warpAffine(img, M, alvo, flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+            if modo != "fill":
+                out = bg.copy(); out[420:1500] = fr; fr = out
+            pr.stdin.write(fr.tobytes())
+        pr.stdin.close(); pr.wait(); return
     _, src, a, z = spec[:4]; lento = k == "lento"
     pre = FUMO + "," if src in ("roxa", "roda") else ""
     vel = "setpts=2.0*(PTS-STARTPTS)," if lento else ""
@@ -62,24 +76,24 @@ FOTO = lambda n, modo="fill", zd=1: ("foto", n, modo, zd)
 B = [
  dict(tipo="montagem", ato=1, planos=[(V("t1508", 3.7), 1.25), (V("t1509", 2.6), 1.15), (V("t1482", 4.6), 1.1), (V("t1480", 1.2), 1.2)], ov=[("titulo", 0.35, 4.55)]),
  dict(tipo="voz", falas=[("marcos", 2.40, 14.45)], nome=("nome_marcos", 0.3, 4.6),
-      planos=[(V("marcos", 2.15, 1.18), 5.0), (V("t1481", 3.0), 3.4), (V("t1508", 5.6), None)], folga=0.5),
+      planos=[(V("marcos", 2.15, 1.18), 5.0), (V("t1480", 0.0), 3.4), (V("t1508", 5.6), None)], folga=0.5),
  dict(tipo="voz", ato=2, falas=[("gabriel", 2.00, 9.95)], nome=("gabriel_n", 0.3, 4.4),
       planos=[(V("gabriel", 1.75, 1.18), 4.6), (V("t1482", 0.2), None)], folga=0.45),
  dict(tipo="voz", falas=[("thalia", 31.55, 35.30), ("thalia", 49.55, 52.98)], nome=("nome_thalia", 0.3, 3.4),
-      planos=[(V("thalia", 31.3, 1.12), 3.6), (FOTO(33, "fill", 1), None)], folga=0.45),
+      planos=[(V("thalia", 31.3, 1.12), 3.6), (V("t1481", 3.4), None)], folga=0.45),
  dict(tipo="voz", falas=[("anderson", 8.15, 10.55), ("anderson", 35.15, 41.60)], nome=("nome_anderson", 0.3, 3.4),
       planos=[(V("anderson", 7.9, 1.18), 3.6), (V("t1509", 2.0), 4.4), (V("t1480", 2.6), None)], folga=0.6),
  dict(tipo="voz", ato=3, falas=[("marcos", 19.85, 26.95)], nome=None, ov=[("grad", 0.3, 3.4)],
-      planos=[(L("roxa", 0.4), 3.6), (FOTO(39, "fill", 1), None)], folga=0.3),
- dict(tipo="montagem", planos=[(FOTO(40, "fill", -1), 2.0), (FOTO(41, "fill", 1), 2.0), (L("roxa", 2.6), 2.4)]),
+      planos=[(L("roxa", 0.4), 3.6), (L("roda", 0.5), None)], folga=0.3),
+ dict(tipo="montagem", planos=[(L("roda", 2.3), 2.0), (L("roxa", 4.0), 2.0), (L("roxa", 2.6), 2.4)]),
  dict(tipo="voz", falas=[("longo", 94.45, 97.30, False), ("longo", 104.95, 106.85)], nome=None,
       planos=[(L("roda", 4.6), None)], folga=0.35),
  dict(tipo="voz", falas=[("gabriel", 42.55, 46.45)], nome=None,
-      planos=[(FOTO(37, "fill", 1), None)], folga=0.3),
- dict(tipo="montagem", planos=[(FOTO(34, "fill", -1), 1.5), (FOTO(35, "fill", 1), 1.5)]),
+      planos=[(V("gabriel", 42.3, 1.18), None)], folga=0.3),
+ dict(tipo="montagem", planos=[(L("roda", 8.0), 1.5), (V("t1509", 5.5), 1.5)]),
  dict(tipo="voz", ato=4, falas=[("marcos", 42.90, 53.60)], nome=None,
-      planos=[(V("marcos", 42.6, 1.18), 3.2), (FOTO(38, "fit", 1), 3.6), (FOTO(27, "fit", -1), None)], folga=0.4),
- dict(tipo="montagem", planos=[(FOTO(30, "fit", 1), 6.6)], ov=[("fim1", 0.2, 2.35), ("fim2", 2.35, 4.45), ("fim3", 4.45, 6.6)]),
+      planos=[(V("marcos", 42.6, 1.18), 3.2), (L("roda", 9.0), 3.6), (V("t1508", 0.0), None)], folga=0.4),
+ dict(tipo="montagem", planos=[(FOTO(27, "fit", 1), 6.6)], ov=[("fim1", 0.2, 2.35), ("fim2", 2.35, 4.45), ("fim3", 4.45, 6.6)]),
  dict(tipo="montagem", planos=[("CARTAO", 4.4)], ov=[]),
 ]
 FIX = {"Jiu -Jitsu": "Jiu-Jitsu", "do Instituto do BZN": "do Instituto, do BZN", "o pessoal e.": "o pessoal."}
