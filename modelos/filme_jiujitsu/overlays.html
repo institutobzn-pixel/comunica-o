@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"PF";font-style:italic;font-weight:400 900;src:url("__PF__") format("woff2")}
+@font-face{font-family:"InterD";font-weight:800;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf")}
+@font-face{font-family:"InterD";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+.c{position:absolute;left:0;right:0;text-align:center;color:#fff}
+.sh{text-shadow:0 4px 28px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
+.serif{font-family:PF;font-style:italic;font-weight:500}
+.tag{display:inline-flex;align-items:center;gap:14px;font:600 26px Inter;letter-spacing:.22em;text-transform:uppercase;color:#cfe0ff}
+.tag:before,.tag:after{content:"";width:40px;height:2px;background:#9fc7ff;opacity:.8}
+.nome{position:absolute;left:70px;top:1150px;color:#fff}
+.nome .bar{width:56px;height:4px;border-radius:2px;background:#7ac9ff;margin-bottom:16px}
+.nome .n{font:800 58px/1 InterD;letter-spacing:-.01em}
+.nome .r{font:500 30px Inter;margin-top:10px;color:#e3eeff}
+.vin{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+.gb{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(0,10,30,0),rgba(0,10,30,.75))}
+.card{position:absolute;inset:0;background:#001e5a}
+</style></head><body><div id="s"></div>
+<script>
+const LI="__LI__",LB="__LB__";
+const nome=(n,r)=>`<div class="gb" style="height:760px"></div><div class="nome sh"><div class="bar"></div><div class="n">${n}</div><div class="r">${r}</div></div>`;
+const O={
+titulo:()=>`<div class="vin"></div><div class="c sh" style="top:820px"><div class="serif" style="font-size:86px;line-height:1.12">Há um ano,<br>começamos uma jornada.</div></div>`,
+nome_marcos:()=>nome("Mestre Marcos","Professor · Faixa preta · BZN Team"),
+nome_gabriel:()=>nome("Gabriel","Um dos primeiros alunos"),
+nome_thalia:()=>nome("Thalia","Aluna · BZN Team"),
+nome_anderson:()=>nome("Anderson","Aluno · BZN Team"),
+grad:()=>`<div class="c sh" style="top:300px"><div class="tag">Sexta-feira · Graduação</div></div>`,
+fim1:()=>`<div class="gb" style="height:1300px"></div><div class="c sh" style="top:1010px;padding:0 80px"><div class="serif" style="font-size:66px;line-height:1.18">Uma faixa representa<br>uma conquista.</div></div>`,
+fim2:()=>`<div class="gb" style="height:1300px"></div><div class="c sh" style="top:1010px;padding:0 80px"><div class="serif" style="font-size:66px;line-height:1.18">Um ano representa<br>uma história.</div></div>`,
+fim3:()=>`<div class="gb" style="height:1300px"></div><div class="c sh" style="top:1010px;padding:0 80px"><div class="serif" style="font-size:66px;line-height:1.18">E essa história está<br>apenas começando.</div></div>`,
+assinatura:()=>`<div class="card"></div>
+  <div class="c" style="top:560px;display:flex;justify-content:center;align-items:center;gap:40px"><img src="${LI}" style="height:190px"><span style="width:2px;height:140px;background:rgba(255,255,255,.4)"></span><img src="${LB}" style="height:190px;border-radius:50%;box-shadow:0 0 0 4px #fff"></div>
+  <div class="c" style="top:900px"><div style="font:800 54px/1.1 InterD;letter-spacing:.06em">INSTITUTO BRASA<br>ZONA NORTE</div>
+  <div style="width:80px;height:3px;background:#7ac9ff;margin:40px auto"></div>
+  <div style="font:600 46px/1.3 InterD;color:#fff">Um ano de Jiu-Jitsu.</div>
+  <div class="serif" style="font-size:56px;color:#cfe0ff;margin-top:6px">Muitas histórias para contar.</div></div>
+  <div class="c" style="top:1500px;font:500 32px Inter;color:#9fb8e8;letter-spacing:.08em">@institutobzn</div>`
+};
+window.render=n=>{document.getElementById('s').innerHTML=O[n]();};
+</script></body></html>
