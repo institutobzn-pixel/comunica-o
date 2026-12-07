@@ -21,8 +21,7 @@ E = [
     ("1495", 0.0, 4.4, None, False, None),        # começa a fala da professora (segue por cima das 2 cenas seguintes)
     ("1492", 0.5, 5.0, "p_turma", False, None),
     ("1505", 0.0, 5.6, "p_reserva", False, None),
-    ("dep1", 0.3, 19.4, "nome_martin", True, 5.5),  # depoimento (sem o trecho "aprendi muito, cresci bastante...")
-    ("dep1", 25.3, 34.4, None, True, None, 0.3),    # continua em "Então foi com essa ideia..." com fusão curtinha
+    ("dep1", 0.3, 34.4, "nome_martin", True, 5.5),  # depoimento inteiro (cortes só quando a equipe pedir)
     ("1136", 0.5, 3.9, "p_plan", False, None),
     ("dep2", 0.0, 32.3, "nome_marcia", True, 5.5),  # depoimento inteiro
     ("FOTO", 0, 5.6, "foto", False, None),
