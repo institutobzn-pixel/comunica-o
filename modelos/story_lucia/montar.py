@@ -110,7 +110,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: K,Inter Display ExtraBold,78,&H00FFC97A,&H00FFFFFF,&H00261005,&H78000000,0,0,0,0,100,100,0,0,1,6,3,2,110,110,560,1
+Style: K,Inter Display ExtraBold,78,&H00FFC97A,&H00FFFFFF,&H00261005,&H78000000,0,0,0,0,100,100,0,0,1,6,3,2,110,110,300,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -123,9 +123,9 @@ for nome, t0, d in DEST:
     fg.append(f"{cur}[o{k}]overlay=eof_action=pass[v{k}]"); cur = f"[v{k}]"; k += 1
 fg.append(f"{cur}ass=seg/leg.ass:fontsdir=/usr/share/fonts/opentype/inter,fade=in:st=0:d=0.25,trim=0:{DUR},format=yuv420p[vout]")
 ins += ["-i", "seg/voz.wav"]
-fg.append(f"[{k}:a]aformat=channel_layouts=stereo,acompressor=threshold=-22dB:ratio=3:attack=5:release=150:makeup=3,equalizer=f=3000:t=q:w=1.2:g=2,alimiter=limit=0.89,apad,atrim=0:{DUR}[aout]")
+fg.append(f"[{k}:a]aformat=channel_layouts=stereo,acompressor=threshold=-24dB:ratio=3.5:attack=5:release=150:makeup=5,equalizer=f=3000:t=q:w=1.2:g=2,alimiter=limit=0.89,apad,atrim=0:{DUR}[aout]")
 run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", f"{DUR}",
      "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "7M", "-bufsize", "14M", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30",
      "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT + ".tmp.mp4"])
-run(["ffmpeg", "-v", "error", "-y", "-i", OUT + ".tmp.mp4", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{DUR}", "-movflags", "+faststart", OUT])
+run(["ffmpeg", "-v", "error", "-y", "-i", OUT + ".tmp.mp4", "-c:v", "copy", "-af", "loudnorm=I=-10.5:TP=-1.0:LRA=7", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{DUR}", "-movflags", "+faststart", OUT])
 os.remove(OUT + ".tmp.mp4"); print("ok", OUT)
