@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterD";font-weight:800;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf")}
+@font-face{font-family:"InterD";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+@font-face{font-family:"PF";font-style:italic;font-weight:400 900;src:url("__PF__") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+.logo{position:absolute;top:200px;left:60px;height:86px;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45))}
+.pill{position:absolute;left:0;right:0;top:330px;text-align:center}
+.pill span{display:inline-flex;align-items:center;gap:16px;background:rgba(255,255,255,.94);color:#0d2266;border-radius:999px;padding:18px 36px;font:800 40px InterD;letter-spacing:-.01em;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.pill i{width:16px;height:16px;border-radius:50%;background:#1f4fd8;display:inline-block}
+.nome{position:absolute;left:60px;top:330px;background:#0d2266;border-left:8px solid #7ac9ff;border-radius:20px;padding:24px 36px 26px 30px;color:#fff;box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.nome b{display:block;font:800 64px/1 InterD;letter-spacing:-.015em}
+.nome small{display:block;font:600 32px Inter;color:#cfe4ff;margin-top:10px}
+.fim{position:absolute;inset:0;background:linear-gradient(180deg,#ffffff 0%,#eef2fb 34%,#c7d3f1 62%,#5f78cf 84%,#1d3aa6 100%)}
+.c{position:absolute;left:0;right:0;text-align:center}
+.g{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(0,8,24,.45),rgba(0,8,24,0))}
+</style></head><body><div id="s"></div>
+<script>
+const LI="__LI__",LIA="__LIA__";
+const O={
+logo:()=>`<div class="g"></div><img class="logo" src="${LI}">`,
+nome:()=>`<div class="nome"><b>Lúcia</b><small>Psicóloga · Instituto BZN</small></div>`,
+p_ano:()=>`<div class="pill"><span><i></i>1 ano de projeto</span></div>`,
+p_atend:()=>`<div class="pill"><span><i></i>Atendimento psicológico</span></div>`,
+p_2027:()=>`<div class="pill"><span><i></i>2027: novas oportunidades</span></div>`,
+p_espaco:()=>`<div class="pill"><span><i></i>Um espaço para você</span></div>`,
+fim:()=>`<div class="fim"></div>
+  <div class="c" style="top:470px"><img src="${LIA}" style="height:170px"></div>
+  <div class="c" style="top:780px;color:#0d2266;padding:0 90px"><div style="font:600 30px Inter;letter-spacing:.2em;text-transform:uppercase;color:#1f4fd8">Atendimento psicológico</div>
+    <div style="font-family:PF;font-style:italic;font-weight:500;font-size:74px;line-height:1.12;margin-top:26px">Cuidar da mente<br>também é cuidar<br>da vida.</div></div>
+  <div class="c" style="top:1340px"><span style="display:inline-block;background:#fff;color:#1f4fd8;font:600 36px Inter;border-radius:999px;padding:24px 52px;box-shadow:0 12px 34px rgba(0,0,0,.2)">Saiba mais no direct · @institutobzn</span></div>`
+};
+window.render=n=>{document.getElementById('s').innerHTML=O[n]();};
+</script></body></html>
