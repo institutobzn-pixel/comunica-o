@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterD";font-weight:900;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#s{position:absolute;inset:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-family:InterD;font-weight:900;letter-spacing:-.02em;line-height:.86;font-style:italic;
+   background:linear-gradient(180deg,#ffb35c 0%,#ff5a2a 55%,#d41e3c 100%);-webkit-background-clip:text;color:transparent;
+   filter:drop-shadow(0 0 22px rgba(255,80,40,.55)) drop-shadow(0 8px 30px rgba(0,0,0,.6))}
+.fim{position:absolute;inset:0;background:#05070d}
+.ring{position:absolute;left:50%;top:50%;border:4px solid #ff5a2a;border-radius:50%;box-shadow:0 0 40px #ff5a2a,inset 0 0 30px rgba(255,90,42,.5)}
+</style></head><body><div id="s"></div>
+<script>
+const LI="__LI__",LB="__LB__";
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), eo=x=>1-Math.pow(1-cl(x),3);
+window.titulo=t=>{ // 0..3.6 s
+  const a=eo(t/0.35), b=eo((t-0.18)/0.35), out=cl((3.6-t)/0.3);
+  const sc=1.0+0.06*t;
+  document.getElementById('s').innerHTML=`<div style="position:absolute;inset:0;opacity:${out};transform:scale(${sc});transform-origin:50% 22%">
+   <div class="t" style="top:150px;font-size:300px;opacity:${a};transform:translateX(${(1-a)*-120}px)">JIU</div>
+   <div class="t" style="top:400px;font-size:300px;opacity:${b};transform:translateX(${(1-b)*120}px)">JITSU</div></div>`;
+};
+window.fim=t=>{ // 0..5 s
+  const r=eo(t/0.7), l=eo((t-0.35)/0.6), h=eo((t-1.1)/0.5), fl=cl(1-t/0.25);
+  const R=420+80*(1-r);
+  document.getElementById('s').innerHTML=`<div class="fim"></div>
+   <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(255,90,42,${.22*r}) 0%,rgba(0,0,0,0) 45%)"></div>
+   <div class="ring" style="width:${R*2}px;height:${R*2}px;margin:${-R}px 0 0 ${-R}px;top:46%;opacity:${r*.9}"></div>
+   <div style="position:absolute;left:0;right:0;top:46%;transform:translateY(-50%) scale(${.85+.15*l});opacity:${l};display:flex;justify-content:center;align-items:center;gap:44px">
+     <img src="${LI}" style="height:200px"><span style="width:3px;height:150px;background:rgba(255,255,255,.35)"></span><img src="${LB}" style="height:210px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 40px rgba(255,90,42,.6)"></div>
+   <div style="position:absolute;left:0;right:0;top:1390px;text-align:center;opacity:${h};transform:translateY(${(1-h)*30}px)">
+     <div style="font:900 64px InterD;letter-spacing:.04em;color:#fff;font-style:italic">BZN TEAM <span style="color:#ff6a2e">JIU-JITSU</span></div>
+     <div style="font:600 40px Inter;color:#cfd6e6;margin-top:22px;letter-spacing:.06em">@institutobzn</div></div>
+   <div style="position:absolute;inset:0;background:#fff;opacity:${fl*.9}"></div>`;
+};
+</script></body></html>
