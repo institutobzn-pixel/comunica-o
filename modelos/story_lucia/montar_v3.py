@@ -56,7 +56,7 @@ for i in range(1, len(partes)):
     else:
         xf.append(f"{cur}[p{i}]concat=n=2:v=1:a=0,settb=AVTB,fps=30[x{i}]"); acc += d
     cur = f"[x{i}]"
-run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{FIMD:.3f}", "-i", "ov/fim.png", "-vf", "fps=30,format=yuv420p,fade=in:st=0:d=0.35", "-c:v", "libx264", "-crf", "15", "-preset", "fast", "seg/fim.mp4"])
+run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{FIMD:.3f}", "-i", "ov/fim2.png", "-vf", "fps=30,format=yuv420p,fade=in:st=0:d=0.35", "-c:v", "libx264", "-crf", "15", "-preset", "fast", "seg/fim.mp4"])
 xin += ["-i", "seg/fim.mp4"]; nf = len(partes); xf.append(f"[{nf}:v]settb=AVTB,fps=30,format=yuv420p,setsar=1[pf]")
 xf.append(f"{cur}[pf]xfade=transition=fade:duration=0.35:offset={T_FIM - 0.35:.3f}[vb]")
 run(["ffmpeg", "-v", "error", "-y", *xin, "-filter_complex", ";".join(xf), "-map", "[vb]", "-t", f"{DUR}", "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-r", "30", "seg/base.mp4"])
