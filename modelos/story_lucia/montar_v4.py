@@ -9,7 +9,7 @@ def run(a): subprocess.run(a, check=True)
 DUR = 60.0; XF = 0.4
 PAL = json.load(open("palavras.json"))
 # (arquivo, início, fim, junção) — corta a repetição "onde vão abrir novas oportunidades para outras,"
-CLIPES = [("l2", 1.00, 27.45, "xf")]
+CLIPES = [("l2", 1.00, 28.60, "xf")]   # deixa ela terminar "Instituto." com folga antes do final
 Z = 1.17   # aproxima um pouco, preso embaixo, só para o teto não aparecer
 FX, FY = 306, 548   # centro do rosto no quadro 480x848
 GRADE = "eq=contrast=1.06:saturation=1.08:gamma=0.98,colorbalance=rs=0.02:bs=-0.02,vignette=angle=PI/5"
