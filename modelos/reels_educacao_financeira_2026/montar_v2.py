@@ -135,7 +135,7 @@ Style: K,Inter Display ExtraBold,76,&H00FFFFFF,&H00FFFFFF,&H00261005,&H78000000,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + "".join(f"Dialogue: 0,{ts(a)},{ts(b)},K,,0,0,0,,{{\\fad(50,40)\\t(0,100,\\fscx104\\fscy104)\\t(100,180,\\fscx100\\fscy100)}}{t}\n" for a, b, t in ev))
 # --- textos na tela
-DEST = [("metanoia", 0.80, 2.40), ("metanoia_sub", 1.75, 1.45), ("alvaro", 3.35, 4.2), ("titulo", 10.58, 1.65), ("jeff", 12.5, 4.2), ("grupo2", 55.25, 3.6)]
+DEST = [("metanoia", 0.80, 2.40), ("metanoia_sub", 1.75, 1.45), ("alvaro", 3.35, 4.2), ("titulo", 10.58, 1.65), ("jeff", 15.35, 2.65), ("grupo2", 55.25, 3.6)]
 ins = ["-i", "seg/base.mp4"] + mix_in; fg = []; cur = "[0:v]"; k = 2
 for nome, t0, d in DEST:
     ins += ["-loop", "1", "-t", f"{d:.3f}", "-i", f"ov/{nome}.png"]
