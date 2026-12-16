@@ -21,8 +21,8 @@ def video(src, a, n, d=None):
     F = np.frombuffer(r, np.uint8).reshape(-1, 1920, 1080, 3)
     return [F[min(i, len(F) - 1)] for i in range(n)]
 def ler_foto(src):
-    p = f"fotos_hd/{src}.png"
-    return cv2.imread(p if os.path.exists(p) else f"fotos/{src}.jpg")
+    for p in (f"fotos_orig/{src}.jpg", f"fotos_hd/{src}.png", f"fotos/{src}.jpg"):  # 1º: foto reenviada em resolução maior, sem tratamento
+        if os.path.exists(p): return cv2.imread(p)
 def ease(p): return p * p * (3 - 2 * p)
 def foto(src, fx, n, z0=1.0, z1=1.06):
     im = ler_foto(src); h, w = im.shape[:2]
