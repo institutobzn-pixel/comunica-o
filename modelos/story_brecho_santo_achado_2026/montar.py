@@ -1,14 +1,14 @@
-"""Story — Brechó Santo Achado no Instituto BZN, 16/12/2026. 1080x1920, cerca de 23 s.
+"""Story — Brechó Santo Achado no Instituto BZN, 16/12/2026. 1080x1920, cerca de 19 s.
 Vídeo das peças (export 1080p do Canva, sem filtro e sem IA), fusões suaves, textos e final em preto.
 Uso: python3 montar.py <video.mp4> <pasta_overlays> <saida.mp4>"""
 import sys, subprocess
 V, OV, OUT = sys.argv[1:4]
-CENAS = [(0.0, 4.0), (6.0, 4.0), (13.0, 4.0), (27.5, 4.5), (38.0, 5.0), (46.0, 4.0)]   # (início no vídeo, duração)
+CENAS = [(0.0, 4.0), (6.0, 4.0), (13.0, 4.0), (27.5, 4.5), (46.0, 4.5)]   # sem a cena da mulher de marrom (36–44 s)   # (início no vídeo, duração)
 FIM = 1.5; XF = 0.6   # final: só tela preta
 ini = []; t = 0
 for a, d in CENAS: ini.append(t); t += d - XF
 T_FIM = t; DUR = T_FIM + FIM
-TXT = [("logo", 0.0, T_FIM + 0.1), ("titulo", 0.3, 3.2), ("pecas", ini[2] + 0.3, 3.2), ("garimpar", ini[4] + 0.4, 4.0)]
+TXT = [("logo", 0.0, T_FIM + 0.1), ("titulo", 0.3, 3.2), ("pecas", ini[2] + 0.3, 3.2)]
 ins = []; fg = []
 for i, (a, d) in enumerate(CENAS):
     ins += ["-ss", f"{a}", "-t", f"{d}", "-i", V]
