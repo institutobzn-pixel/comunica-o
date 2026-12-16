@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 *.tmp.mp4
+
+# pacotes grandes para enviar (não vão para o git)
+saidas/compilado-*/
