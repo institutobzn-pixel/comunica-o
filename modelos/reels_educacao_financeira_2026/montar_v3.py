@@ -99,16 +99,16 @@ def grupo_triunfo(src, n, tg0):
         card = np.full((bh + 2 * B, bw + 2 * B, 3), 255, np.uint8)
         card[B:B + bh, B:B + bw] = cv2.warpAffine(im, M, (bw, bh), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
         fr = (bg.astype(np.float32) * (1 - sombra)).astype(np.uint8)
-        k = 0.94 + 0.06 * ease_back(t / 0.45)   # a foto "chega" com um pequeno impulso
+        k = 0.96 + 0.04 * ease(min(1, t / 0.7))   # a foto se aproxima suavemente
         cw, ch = int(card.shape[1] * k), int(card.shape[0] * k); c2 = cv2.resize(card, (cw, ch), interpolation=cv2.INTER_AREA)
         cx0 = 540 - cw // 2; cy0 = y0 - B + (bh + 2 * B - ch) // 2; fr[cy0:cy0 + ch, cx0:cx0 + cw] = c2
         if t >= 0.2:
             p = (t - 0.2) / 0.45
-            fr = sobre(fr, escala_rgba(head, 1.3 - 0.3 * ease_back(p), 540, 276), min(1, (t - 0.2) / 0.18))
+            fr = sobre(fr, escala_rgba(head, 1.12 - 0.12 * ease(min(1, p)), 540, 276), min(1, (t - 0.2) / 0.45))
         if t >= 0.9:
             q = ease(min(1, (t - 0.9) / 0.5)); fr = sobre(fr, sub, q, int(26 * (1 - q)))
         fr = confete(fr, t - 0.15)
-        if t < 0.3: fr = cv2.addWeighted(fr, 1 - 0.9 * (1 - t / 0.3), np.full_like(fr, 255), 0.9 * (1 - t / 0.3), 0)   # clarão
+        if t < 0.9: fr = cv2.addWeighted(fr, 1.0, np.full_like(fr, 255), 0.22 * (1 - ease(t / 0.9)), 0)   # brilho suave na entrada
         out.append(fr)
     return out
 def sobre(base, ov, alpha=1.0, dy=0):
