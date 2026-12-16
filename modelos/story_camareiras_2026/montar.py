@@ -8,7 +8,7 @@ FIM = 4.0; XF = 0.5
 ini = []; t = 0
 for a, d in CENAS: ini.append(t); t += d - XF
 T_FIM = t; DUR = T_FIM + FIM
-TXT = [("logo", 0.0, T_FIM + 0.3), ("titulo", 0.3, 2.8), ("hoje", ini[1] + 0.3, 3.2), ("laura", ini[4] + 0.3, 3.6)]
+TXT = [("logo", 0.0, T_FIM + 0.3), ("titulo", 0.3, 2.8), ("hoje", ini[1] + 0.3, 3.2), ("laura", ini[3] + 0.35, 3.3)]   # nome ao lado da Laura (de microfone, apresentando)
 ins = []; fg = []
 for i, (a, d) in enumerate(CENAS):
     ins += ["-ss", f"{a}", "-t", f"{d}", "-i", V]
