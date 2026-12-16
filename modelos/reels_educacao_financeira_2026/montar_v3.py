@@ -12,7 +12,9 @@ def run(a): subprocess.run(a, check=True)
 FPS = 30
 PAL = json.load(open("palavras.json"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plano_v3 import DUR, FALAS, TOM, XF, DEST, LEG_GRUPO
+import importlib
+_P = importlib.import_module(os.environ.get("PLANO", "plano_v3"))   # PLANO=plano_v4 para a versão de 1 minuto
+DUR, FALAS, TOM, XF, DEST, LEG_GRUPO = _P.DUR, _P.FALAS, _P.TOM, _P.XF, _P.DEST, _P.LEG_GRUPO
 NF = int(DUR * FPS)
 CANVA = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else None
 OFF = json.load(open("offsets_canva.json")) if CANVA else {}
