@@ -2,7 +2,9 @@
 Capa + abertura 'METANOIA' (palavra dita pelo professor), imagem melhorada (hd/), final novo animado.
 Protagonista: depoimento do aluno Jefferson Zavascki; Prof. Álvaro Konrath em sala (e 3 falas dele).
 Vídeos sem filtro nenhum (só ampliados para 1080x1920); fotos com aproximação suave; cortes secos e ritmados.
-Uso: python3 montar_v2.py <pasta_trabalho> <saida.mp4>"""
+Uso: python3 montar_v2.py <pasta_trabalho> <saida.mp4> [canva.mp4]
+Com o 3º argumento, vídeo e voz saem do vídeo exportado do Canva (qualidade original, 1080x1920),
+nos mesmos pontos da versão aprovada (deslocamentos em offsets_canva.json, ver casar_canva.py). Sem IA, sem filtro."""
 import sys, os, json, subprocess, wave, numpy as np, cv2
 W = sys.argv[1]; OUT = os.path.abspath(sys.argv[2]); SEM = True   # versão 2: sem música (a equipe coloca a dela)
 os.chdir(W); os.makedirs("seg", exist_ok=True)
@@ -12,16 +14,22 @@ PAL = json.load(open("palavras.json"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plano_v2 import DUR, FALAS, TOM, XF
 NF = int(DUR * FPS)
+CANVA = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else None
+OFF = json.load(open("offsets_canva.json")) if CANVA else {}
+OFF.update({"v15": 231.7417, "v13": 202.7417} if CANVA else {})   # pela correlação do áudio (precisão de amostra)
+BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 # --- quadros
 def video(src, a, n, d=None):
     hd = f"hd/{src}_{a:.3f}_{d:.3f}.mp4" if d is not None else ""
-    if hd and os.path.exists(hd): cmd = ["ffmpeg", "-v", "error", "-i", hd, "-frames:v", str(n)]
+    if src in OFF:   # original do Canva, sem ampliação nem IA
+        cmd = ["ffmpeg", "-v", "error", "-ss", f"{a + OFF[src]:.4f}", "-i", CANVA, "-frames:v", str(n), "-vf", "fps=30,scale=1080:1920:flags=lanczos"]
+    elif hd and os.path.exists(hd): cmd = ["ffmpeg", "-v", "error", "-i", hd, "-frames:v", str(n)]
     else: print("sem hd:", src, a, d); cmd = ["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-i", f"src/{src}.mp4", "-frames:v", str(n), "-vf", "fps=30,scale=1080:1920:flags=lanczos"]
     r = subprocess.run(cmd + ["-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True).stdout
     F = np.frombuffer(r, np.uint8).reshape(-1, 1920, 1080, 3)
     return [F[min(i, len(F) - 1)] for i in range(n)]
 def ler_foto(src):
-    for p in (f"fotos_orig/{src}.jpg", f"fotos_hd/{src}.png", f"fotos/{src}.jpg"):  # 1º: foto reenviada em resolução maior, sem tratamento
+    for p in ((f"fotos_orig/{src}.jpg", f"fotos/{src}.jpg") if CANVA else (f"fotos_orig/{src}.jpg", f"fotos_hd/{src}.png", f"fotos/{src}.jpg")):  # 1º: foto reenviada em resolução maior, sem tratamento
         if os.path.exists(p): return cv2.imread(p)
 def ease(p): return p * p * (3 - 2 * p)
 def foto(src, fx, n, z0=1.0, z1=1.06):
@@ -67,7 +75,7 @@ def fim(n):   # cartão final animado: fundo azul, logo cresce e aparece, texto 
 MARCA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "marca")
 cv2.imwrite(os.path.splitext(OUT)[0] + "-capa.jpg", capa(), [cv2.IMWRITE_JPEG_QUALITY, 95])
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1080x1920", "-r", "30", "-i", "-",
-                        "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p", "seg/base.mp4"], stdin=subprocess.PIPE)
+                        "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p", *BT709, "seg/base.mp4"], stdin=subprocess.PIPE)
 prev_tail = None
 for k, (t0, t1, tipo, src, p) in enumerate(TOM):
     x = XF.get(t0, 0); a0 = int(round((t0 - x) * FPS)); n = int(round(t1 * FPS)) - a0
@@ -88,7 +96,8 @@ enc.stdin.close(); enc.wait()
 SR = 48000
 voz = np.zeros(int((DUR + 1) * SR), np.float32); fala_on = np.zeros_like(voz)
 for s, a, b, T in FALAS:
-    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"src/{s}.mp4", "-ac", "1", "-ar", str(SR),
+    fonte, o = (CANVA, OFF[s]) if s in OFF else (f"src/{s}.mp4", 0.0)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a + o:.4f}", "-to", f"{b + o:.4f}", "-i", fonte, "-ac", "1", "-ar", str(SR),
                         "-af", "highpass=f=85,lowpass=f=12000,afftdn=nf=-26,equalizer=f=3200:t=q:w=1.2:g=2.5", "-f", "f32le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(r, np.float32).copy(); f = int(.015 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
     act = x[np.abs(x) > np.abs(x).max() * .05]; x *= 0.12 / (np.sqrt((act ** 2).mean()) + 1e-6)
@@ -139,11 +148,11 @@ DEST = [("alvaro", 5.70, 2.05), ("titulo", 10.58, 1.65), ("jeff", 15.35, 2.65), 
 ins = ["-i", "seg/base.mp4"] + mix_in; fg = []; cur = "[0:v]"; k = 2
 for nome, t0, d in DEST:
     ins += ["-loop", "1", "-t", f"{d:.3f}", "-i", f"ov/{nome}.png"]
-    fg.append(f"[{k}:v]format=rgba,fade=in:st=0:d={0.15 if nome.startswith('meta') else 0.3}:alpha=1,fade=out:st={d - (0.15 if nome.startswith('meta') else 0.35):.3f}:d={0.15 if nome.startswith('meta') else 0.35}:alpha=1,setpts=PTS+{t0:.3f}/TB[o{k}]")
+    fg.append(f"[{k}:v]format=rgba,fade=in:st=0:d={0.15 if nome.startswith('meta') else 0.3}:alpha=1,fade=out:st={d - (0.15 if nome.startswith('meta') else 0.35):.3f}:d={0.15 if nome.startswith('meta') else 0.35}:alpha=1,setpts=PTS+{t0:.3f}/TB,scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[o{k}]")
     fg.append(f"{cur}[o{k}]overlay=eof_action=pass[v{k}]"); cur = f"[v{k}]"; k += 1
 fg.append(f"{cur}ass=seg/leg.ass:fontsdir=/usr/share/fonts/opentype/inter,trim=0:{DUR},format=yuv420p[vout]")
 fg.append(af)
 run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fg), "-map", "[vout]", "-map", "[aout]", "-t", f"{DUR}",
-     "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "10M", "-bufsize", "20M", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30",
+     "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "10M", "-bufsize", "20M", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", *BT709,
      "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT])
 print("ok", OUT)

@@ -1,5 +1,12 @@
 # Reels Educação Financeira 2026: onde paramos
 
+**Atualização:** a versão HD foi feita com o vídeo exportado do Canva (1080x1920, original).
+- Arquivo: `saidas/reels-educacao-financeira-2026/reels-educacao-financeira-2026-HD.mp4`.
+- Como foi feita: `casar_canva.py` acha cada cena dentro do export do Canva (grava `offsets_canva.json`).
+  Depois `montar_v2.py <pasta> <saida> <canva.mp4>` e corte do início com `-ss 3.2`.
+- Vídeo e voz vêm do Canva, sem IA e sem filtro, com cores em BT.709.
+
+
 ## Versão aprovada
 - Arquivo: `saidas/reels-educacao-financeira-2026/reels-educacao-financeira-2026-v2.mp4` (59 s, 1080x1920, sem música e sem capa).
 - Para gerar de novo: `montar_v2.py` (plano em `plano_v2.py`). Depois, cortar o início com `-ss 3.2` para abrir direto no professor.
