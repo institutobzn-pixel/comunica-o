@@ -145,6 +145,8 @@ for k, (t0, t1, tipo, src, p) in enumerate(TOM):
     elif tipo == "f": fr = foto(src, p, n)
     elif tipo == "g": fr = grupo_triunfo(src, n, t0 - x)
     elif tipo == "capa": fr = [capa()] * n
+    elif tipo == "gs": fr = grupo(src, n)                                  # final simples: só a foto da turma
+    elif tipo == "preto": fr = [np.zeros((1920, 1080, 3), np.uint8) for _ in range(n)]
     else: fr = fim(n, t0 - x)
     nx = int(round(x * FPS))
     if nx and prev_tail is not None:   # fusão com o fim do plano anterior
