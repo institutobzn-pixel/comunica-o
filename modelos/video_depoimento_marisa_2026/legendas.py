@@ -21,3 +21,7 @@ FRASES = [
     (36.15, 38.20, "um novo recomeço para todo mundo, tá bom?"),
 ]
 FIM_FALA = 38.35
+NOME, CARGO, RODAPE = "Marisa Pinheiro", "Governanta · Rede Master", "Curso de Camareiras · Instituto BZN"
+PALAVRAS, PREFIXO = "palavras.json", "depoimento-marisa"
+CROP_Y = 190                      # recorte da versão editorial (cabeça aos joelhos)
+TAG = dict(left=640, top=560, seta="esq", ini=1.2)   # nome ao lado dela, sem cobrir o corpo
