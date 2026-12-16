@@ -1,5 +1,5 @@
 """Story — Curso de Camareiras (Instituto BZN + Master Hotéis), 16/12/2026. 1080x1920, cerca de 21 s.
-Vídeo das alunas na sala (só ampliado, sem filtro e sem IA), fusões suaves, textos e cartão final com as datas.
+Vídeo das alunas na sala (export 1080p do Canva, sem filtro e sem IA), fusões suaves, textos e cartão final com as datas.
 Uso: python3 montar.py <video.mp4> <pasta_overlays> <saida.mp4>"""
 import sys, subprocess
 V, OV, OUT = sys.argv[1:4]
