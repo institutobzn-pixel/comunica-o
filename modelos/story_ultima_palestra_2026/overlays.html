@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterD";font-weight:800;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+@font-face{font-family:"PF";font-style:italic;font-weight:400 900;src:url("__PF__") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+.c{position:absolute;left:0;right:0;text-align:center}
+.g{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(0,8,24,.45),rgba(0,8,24,0))}
+.logo{position:absolute;top:200px;left:60px;height:86px;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45))}
+.pill{display:inline-block;background:rgba(255,255,255,.95);color:#0d2266;border-radius:999px;padding:16px 34px;font:800 38px InterD;box-shadow:0 12px 34px rgba(0,0,0,.25);margin:0 8px}
+.card{position:absolute;left:60px;top:330px;background:#0d2266;border-left:8px solid #7ac9ff;border-radius:20px;padding:24px 36px 26px 30px;color:#fff;box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.card b{display:block;font:800 60px/1 InterD;letter-spacing:-.015em}
+.card small{display:block;font:600 32px Inter;color:#cfe4ff;margin-top:10px}
+.fim{position:absolute;inset:0;background:linear-gradient(180deg,#ffffff 0%,#eef2fb 34%,#c7d3f1 62%,#5f78cf 84%,#1d3aa6 100%)}
+.dia{display:flex;align-items:center;gap:28px;background:#fff;border-radius:24px;padding:22px 34px;margin:18px auto 0;width:760px;box-shadow:0 10px 30px rgba(13,34,102,.16);text-align:left}
+.dia b{font:800 52px InterD;color:#1f4fd8;min-width:290px}
+.dia span{font:600 40px Inter;color:#0d2266}
+</style></head><body><div id="s"></div>
+<script>
+const LI="__LI__",LIA="__LIA__";
+const O={
+titulo:()=>`<div class="c" style="top:190px;padding:0 50px"><div style="display:inline-block;background:rgba(13,34,102,.93);border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.32);color:#fff;padding:24px 48px 28px">
+  <div style="font:600 25px Inter;letter-spacing:.18em;color:#7ac9ff">ÚLTIMA PALESTRA AQUI NO INSTITUTO</div>
+  <div style="font-family:PF;font-style:italic;font-weight:600;font-size:60px;line-height:1.1;margin-top:10px">Trabalho em equipe e<br>Inteligência emocional</div></div></div>`,
+nome:()=>`<div style="position:absolute;left:690px;top:600px;background:#0d2266;border-radius:18px;padding:16px 26px 18px 24px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.38)">
+  <div style="position:absolute;left:-22px;top:30px;width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;border-right:24px solid #0d2266"></div>
+  <b style="display:block;font:800 44px/1 InterD;letter-spacing:-.015em">Laura Lentz</b><small style="display:block;font:600 26px Inter;color:#cfe4ff;margin-top:8px">RH</small></div>`,
+tema:()=>`<div class="c" style="top:250px;padding:0 60px"><div style="display:inline-block;background:rgba(13,34,102,.93);border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.32);color:#fff;padding:22px 42px 26px">
+  <div style="font-family:PF;font-style:italic;font-weight:600;font-size:48px;line-height:1.15">Como administrar as emoções<br>para uma vida melhor e<br>um trabalho de qualidade</div></div></div>`,
+amanha:()=>`<div class="c" style="top:1400px"><div style="display:inline-block;background:rgba(13,34,102,.93);border-radius:24px;padding:22px 44px 26px;box-shadow:0 14px 40px rgba(0,0,0,.32);color:#fff">
+  <div style="font:600 26px Inter;letter-spacing:.06em;color:#cfe4ff">Amanhã, 18/12, o curso continua no</div>
+  <div style="font-family:PF;font-style:italic;font-weight:600;font-size:64px;line-height:1.05;margin-top:6px">Hotel Master</div></div></div>`
+};
+window.render=n=>{document.getElementById('s').innerHTML=O[n]();};
+</script></body></html>
