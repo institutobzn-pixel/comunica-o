@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterD";font-weight:800;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+@font-face{font-family:"PF";font-style:italic;font-weight:400 900;src:url("__PF__") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+.c{position:absolute;left:0;right:0;text-align:center}
+.g{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(0,8,24,.45),rgba(0,8,24,0))}
+.logo{position:absolute;top:200px;left:60px;height:86px;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45))}
+.pill{display:inline-block;background:rgba(255,255,255,.95);color:#0d2266;border-radius:999px;padding:16px 34px;font:800 38px InterD;box-shadow:0 12px 34px rgba(0,0,0,.25);margin:0 8px}
+.card{position:absolute;left:60px;top:330px;background:#0d2266;border-left:8px solid #7ac9ff;border-radius:20px;padding:24px 36px 26px 30px;color:#fff;box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.card b{display:block;font:800 60px/1 InterD;letter-spacing:-.015em}
+.card small{display:block;font:600 32px Inter;color:#cfe4ff;margin-top:10px}
+.fim{position:absolute;inset:0;background:linear-gradient(180deg,#ffffff 0%,#eef2fb 34%,#c7d3f1 62%,#5f78cf 84%,#1d3aa6 100%)}
+.dia{display:flex;align-items:center;gap:28px;background:#fff;border-radius:24px;padding:22px 34px;margin:18px auto 0;width:760px;box-shadow:0 10px 30px rgba(13,34,102,.16);text-align:left}
+.dia b{font:800 52px InterD;color:#1f4fd8;min-width:290px}
+.dia span{font:600 40px Inter;color:#0d2266}
+</style></head><body><div id="s"></div>
+<script>
+const LI="__LI__",LIA="__LIA__";
+const BG=`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a1b55 0%,#0d2266 45%,#1d3aa6 100%)"></div>`;
+const O={
+bg:()=>`${BG}<div class="c" style="top:150px">
+  <div style="font:600 26px Inter;letter-spacing:.18em;color:#7ac9ff">ÚLTIMO DIA · CURSO DE CAMAREIRAS</div>
+  <div style="font-family:PF;font-style:italic;font-weight:600;font-size:88px;line-height:1.05;margin-top:12px;color:#fff">Entrega de Certificados</div>
+  <div style="margin-top:22px"><span class="pill" style="font-size:30px;padding:10px 28px">Hotel Master · 18/12</span></div></div>
+  <div class="c" style="top:1440px"><div style="font-family:PF;font-style:italic;font-weight:600;font-size:76px;color:#fff">Parabéns, turma!</div></div>
+  <div class="c" style="top:1700px"><img src="${LI}" style="height:96px"></div>`,
+fim:()=>`${BG}<div class="c" style="top:640px;padding:0 70px;color:#fff">
+  <div style="font:600 30px Inter;letter-spacing:.18em;color:#7ac9ff">MUITO OBRIGADO,</div>
+  <div style="font-family:PF;font-style:italic;font-weight:600;font-size:112px;line-height:1.05;margin-top:10px">Hotel Master</div>
+  <div style="font:600 44px/1.35 Inter;margin-top:26px">pelos 3 dias de curso<br>e pela parceria!</div></div>
+  <div class="c" style="top:1640px"><img src="${LI}" style="height:110px"></div>`
+};
+window.render=n=>{document.getElementById('s').innerHTML=O[n]();};
+</script></body></html>
