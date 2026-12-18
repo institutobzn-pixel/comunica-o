@@ -3,12 +3,12 @@ Export 1080p do Canva (sem filtro e sem IA), som ambiente, fusões suaves e fina
 Uso: python3 montar.py <video.mp4> <pasta_overlays> <saida.mp4>"""
 import sys, subprocess
 V, OV, OUT = sys.argv[1:4]
-CENAS = [(0.0, 2.4), (6.0, 3.2), (9.5, 3.0), (12.3, 3.0), (19.0, 3.0), (24.6, 3.4), (28.3, 4.6)]   # slide, mesa, servindo, comidas, doces e frutas, alunas sorrindo, salão
-FIM = 1.5; XF = 0.6   # final: só tela preta
+CENAS = [(0.0, 2.4), (6.0, 3.2), (9.5, 3.0), (12.3, 3.0), (19.0, 3.0), (24.6, 3.1)]   # slide, mesa, servindo, comidas, doces e frutas, até a moça que acena
+FIM = 3.6; XF = 0.6   # final: tela preta com o agradecimento
 ini = []; t = 0
 for a, d in CENAS: ini.append(t); t += d - XF
 T_FIM = t; DUR = T_FIM + FIM
-TXT = [("titulo", 0.3, 4.4), ("obrigado", ini[6] + 0.3, 4.6 - 0.3 + 0.9)]   # agradecimento segue até o preto
+TXT = [("titulo", 0.3, 4.4), ("obrigado", T_FIM + 0.2, FIM - 0.2)]   # agradecimento no preto, depois da moça que acena
 ins = []; fg = []
 for i, (a, d) in enumerate(CENAS):
     ins += ["-ss", f"{a}", "-t", f"{d}", "-i", V]
