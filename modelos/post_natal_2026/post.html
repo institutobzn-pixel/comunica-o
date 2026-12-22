@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterD";font-weight:800;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+@font-face{font-family:"PF";font-style:italic;font-weight:400 900;src:url("__PF__") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:__H__px;overflow:hidden}
+body{background:radial-gradient(120% 80% at 50% 28%,#1d3aa6 0%,#0d2266 48%,#07163f 100%);position:relative;color:#fff}
+svg{position:absolute;left:0;top:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.lab{font:600 24px Inter;letter-spacing:.24em;color:#9fd3ff}
+.tit{font-family:PF;font-style:italic;font-weight:600;font-size:150px;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.txt{font:500 38px/1.45 Inter;color:#e6eeff}
+.txt b{font-weight:600;color:#fff}
+.ano{display:inline-block;margin-top:34px;border:2px solid rgba(255,214,120,.8);color:#ffd678;border-radius:999px;padding:12px 34px;font:600 28px Inter;letter-spacing:.06em}
+</style></head><body>
+<svg id="g" width="1080" height="__H__"></svg>
+<div class="c" style="top:__T1__px"><div class="lab">INSTITUTO BRASA ZONA NORTE</div><div class="tit" style="margin-top:18px">Feliz Natal</div></div>
+<div class="c" style="top:__T2__px;padding:0 110px"><div class="txt">Que este Natal traga <b>paz</b>, <b>união</b> e <b>esperança</b><br>para todas as famílias.<br>Obrigado por caminhar com a gente em 2026!</div>
+<div class="ano">E um 2027 cheio de conquistas ✦</div></div>
+<div class="c" style="top:__T3__px"><img src="__LI__" style="height:100px"></div>
+<script>
+// árvore de luzes desenhada (sem IA, sem fotos): pontos de luz dentro de um triângulo + estrela + neve suave
+const g=document.getElementById('g'),NS='http://www.w3.org/2000/svg',H=__H__;
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e}
+let s=7;function r(){s=(s*9301+49297)%233280;return s/233280}
+const defs=el('defs',{});defs.innerHTML='<radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe7a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffd678" stop-opacity="0"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="2.2"/></filter>';
+for(let i=0;i<70;i++)el('circle',{cx:r()*1080,cy:r()*H,r:1+r()*2.2,fill:'#fff',opacity:.15+r()*.35});
+const cx=540,T0=__TT__,bot=__TB__,hw=__HW__;
+// guirlandas em espiral
+for(let k=0;k<5;k++){let d='';for(let j=0;j<=40;j++){const u=(k+j/40)/5.2+0.06,y=T0+u*(bot-T0),w=hw*u,x=cx+Math.sin(j/40*Math.PI*2+k*.9)*w*.92;d+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ el('path',{d,fill:'none',stroke:'#ffd678','stroke-width':1.6,opacity:.35})}
+const cols=['#ffd678','#ffffff','#9fd3ff','#ffe7a8','#ffffff'];
+for(let i=0;i<260;i++){const u=Math.sqrt(r())*.94+.06,y=T0+u*(bot-T0),w=hw*u,x=cx+(r()*2-1)*w;const rr=2+r()*4.5,c=cols[(r()*cols.length)|0];
+ if(r()<.25)el('circle',{cx:x,cy:y,r:rr*3.2,fill:'url(#gl)',opacity:.5});
+ el('circle',{cx:x,cy:y,r:rr,fill:c,opacity:.65+r()*.35})}
+el('rect',{x:cx-16,y:bot+6,width:32,height:34,rx:6,fill:'#ffd678',opacity:.55});
+el('circle',{cx,cy:T0-10,r:60,fill:'url(#gl)'});
+const st=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,R=i%2?14:36;st.push((cx+Math.cos(a)*R).toFixed(1)+','+(T0-10+Math.sin(a)*R).toFixed(1))}
+el('polygon',{points:st.join(' '),fill:'#ffd678'});
+</script></body></html>
