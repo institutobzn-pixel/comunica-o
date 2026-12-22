@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+@font-face{font-family:"PF";font-style:italic;font-weight:400 900;src:url("__PF__") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:__H__px;overflow:hidden}
+body{background:linear-gradient(180deg,#050f33 0%,#0d2266 55%,#14307f 100%);position:relative;color:#fff}
+svg{position:absolute;left:0;top:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.lab{font:600 24px Inter;letter-spacing:.24em;color:#9fd3ff}
+.tit{font-family:PF;font-style:italic;font-weight:600;font-size:140px;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.ver{font-family:PF;font-style:italic;font-weight:500;font-size:48px;line-height:1.3;color:#ffe7a8}
+.ref{font:600 26px Inter;letter-spacing:.16em;color:#ffd678;margin-top:14px}
+.txt{font:500 34px/1.45 Inter;color:#e6eeff}
+</style></head><body>
+<svg id="g" width="1080" height="__H__"></svg>
+<div class="c" style="top:__T1__px"><div class="lab">INSTITUTO BRASA ZONA NORTE</div><div class="tit" style="margin-top:16px">Feliz Natal</div></div>
+<div class="c" style="top:__T2__px;padding:0 100px"><div class="ver">“Porque um menino nos nasceu,<br>um filho se nos deu.”</div><div class="ref">ISAÍAS 9:6</div></div>
+<div class="c" style="top:__T3__px;padding:0 120px"><div class="txt">Que o amor de Jesus encha de paz,<br>fé e esperança cada lar.</div></div>
+<div class="c" style="top:__T4__px"><img src="__LI__" style="height:96px"></div>
+<script>
+// presépio desenhado em traço (sem IA, sem fotos): estrela de Belém, feixe de luz, estábulo e manjedoura iluminada
+const g=document.getElementById('g'),NS='http://www.w3.org/2000/svg',H=__H__,SY=__SY__;
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||g).appendChild(e);return e}
+let s=11;function r(){s=(s*9301+49297)%233280;return s/233280}
+const defs=el('defs',{});defs.innerHTML=`<radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".3" stop-color="#ffe7a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffd678" stop-opacity="0"/></radialGradient>
+<linearGradient id="fx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></linearGradient>
+<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07163f" stop-opacity=".9"/><stop offset=".35" stop-color="#07163f" stop-opacity=".7"/><stop offset="1" stop-color="#07163f" stop-opacity="0"/></linearGradient>`;
+for(let i=0;i<110;i++)el('circle',{cx:r()*1080,cy:r()*H*.75,r:.8+r()*2,fill:'#fff',opacity:.15+r()*.5});
+const G=el('g',{transform:`translate(0 ${SY})`});
+const L={fill:'none',stroke:'#ffd678','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'};
+// feixe de luz da estrela até a manjedoura
+el('polygon',{points:'540,70 470,470 610,470',fill:'url(#fx)'},G);
+// estrela de Belém
+el('circle',{cx:540,cy:70,r:120,fill:'url(#gl)',opacity:.9},G);
+const st=[];for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,R=i%4==0?70:(i%2?12:30);st.push((540+Math.cos(a)*R).toFixed(1)+','+(70+Math.sin(a)*R).toFixed(1))}
+el('polygon',{points:st.join(' '),fill:'#fff3cf'},G);
+// colinas
+el('path',{d:'M0 560 Q 200 500 380 545 T 760 535 T 1080 550 L1080 760 L0 760 Z',fill:'url(#hl)'},G);
+// estábulo
+el('path',Object.assign({d:'M330 400 L540 270 L750 400'},L),G);
+el('path',Object.assign({d:'M372 375 L372 545 M708 375 L708 545 M310 545 L770 545'},L),G);
+// manjedoura e luz
+el('circle',{cx:540,cy:470,r:95,fill:'url(#gl)',opacity:.75},G);
+el('path',Object.assign({d:'M470 470 L610 470 L590 510 L490 510 Z M500 510 L480 545 M580 510 L600 545'},L),G);
+for(let i=0;i<9;i++){const x=478+i*15;el('path',Object.assign({d:`M${x} 470 L${x+8+(i%3)*4} ${455-(i%2)*6}`},L,{'stroke-width':3,opacity:.9}),G)}
+</script></body></html>
