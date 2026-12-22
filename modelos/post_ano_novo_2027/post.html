@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"InterD";font-weight:800;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+@font-face{font-family:"PF";font-style:italic;font-weight:400 900;src:url("__PF__") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:__H__px;overflow:hidden}
+body{background:linear-gradient(180deg,#050f33 0%,#0d2266 55%,#14307f 100%);position:relative;color:#fff}
+svg{position:absolute;left:0;top:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.ano{font:800 250px/1 InterD;letter-spacing:-.03em;background:linear-gradient(180deg,#fff3cf 0%,#ffd678 55%,#e0a93a 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.lab{font:600 24px Inter;letter-spacing:.24em;color:#9fd3ff}
+.tit{font-family:PF;font-style:italic;font-weight:600;font-size:110px;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.ver{font-family:PF;font-style:italic;font-weight:500;font-size:46px;line-height:1.3;color:#ffe7a8}
+.ref{font:600 26px Inter;letter-spacing:.16em;color:#ffd678;margin-top:14px}
+.txt{font:500 34px/1.45 Inter;color:#e6eeff}
+</style></head><body>
+<svg id="g" width="1080" height="__H__"></svg>
+<div class="c" style="top:__T0__px"><div class="ano">2027</div></div>
+<div class="c" style="top:__T1__px"><div class="lab">INSTITUTO BRASA ZONA NORTE</div><div class="tit" style="margin-top:16px">Feliz Ano Novo</div></div>
+<div class="c" style="top:__T2__px;padding:0 100px"><div class="ver">“As suas misericórdias não têm fim;<br>renovam-se cada manhã.”</div><div class="ref">LAMENTAÇÕES 3:22-23</div></div>
+<div class="c" style="top:__T3__px;padding:0 110px"><div class="txt">Que 2027 seja um ano de novos começos,<br>fé e muitas conquistas!</div></div>
+<div class="c" style="top:__T4__px"><img src="__LI__" style="height:96px"></div>
+<script>
+// fogos desenhados em traço dourado (sem IA, sem fotos)
+const g=document.getElementById('g'),NS='http://www.w3.org/2000/svg',H=__H__;
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e}
+let s=5;function r(){s=(s*9301+49297)%233280;return s/233280}
+const defs=el('defs',{});defs.innerHTML='<radialGradient id="gl"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".5"/><stop offset=".3" stop-color="#ffd678" stop-opacity=".2"/><stop offset="1" stop-color="#ffd678" stop-opacity="0"/></radialGradient>';
+for(let i=0;i<110;i++)el('circle',{cx:r()*1080,cy:r()*H*.8,r:.8+r()*2,fill:'#fff',opacity:.15+r()*.45});
+const cores=['#ffd678','#fff3cf','#9fd3ff'];
+for(const [x,y,R,n,c] of __FOGOS__){
+  el('circle',{cx:x,cy:y,r:6,fill:'#fff3cf'});
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+r()*.1,r0=R*.22,r1=R*(.8+r()*.2);
+    el('line',{x1:x+Math.cos(a)*r0,y1:y+Math.sin(a)*r0,x2:x+Math.cos(a)*r1,y2:y+Math.sin(a)*r1,stroke:cores[c],'stroke-width':3,'stroke-linecap':'round',opacity:.85});
+    el('circle',{cx:x+Math.cos(a)*(r1+10),cy:y+Math.sin(a)*(r1+10),r:3.5,fill:cores[c]})}
+}
+</script></body></html>
