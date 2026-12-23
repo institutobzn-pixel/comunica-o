@@ -1,6 +1,6 @@
 """Reels v2 'Formação de Camareiras' — Instituto BZN + Rede Master. 1080x1920, SEM música, SEM efeitos, sem mexer na qualidade:
 vídeos só redimensionados para 1080x1920 (os horizontais inteiros, sem corte, sobre fundo azul-marinho do Instituto); foto parada;
-voz e som ambiente originais (só nivelados). Cortes secos dentro de cada dia e fusões suaves nas entradas de dia.
+voz e som ambiente originais (só nivelados). Fusões suaves em todos os cortes (0,5 s) e mais longas nas entradas de dia, na foto e no cartão final (0,9 s).
 Legendas e textos com a letra do Instituto (Inter); nomes à esquerda da pessoa, sem seta. Cores BT.709.
 Pasta de trabalho: src/{n1,n2a,n2b,n2c,canva}.mp4, src/m1..m6.mov, src/foto.jpg, transc/*.json, ov/*.png (render_overlays_v2.py).
 Uso: python3 montar_v2.py <pasta_trabalho> <saida.mp4>"""
@@ -13,22 +13,22 @@ def arq(s): return f"src/{s}.mov" if s.startswith("m") and s[1:].isdigit() else 
 AZUL = "0x0B2058"; ENC = ["-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "-r", "30", "-an"]
 # --- 1. linha do tempo
 planos, falas, sons, tags, secoes = [], [], [], [], []   # planos: (t0, t1, fonte, entrada, xf)
-t = 0.0; xf_next = 0
+t = 0.0; XF = 0.5; XS = 0.9; xf_next = 0   # fusão suave em todos os cortes; mais longa nas entradas de dia
 for b in BLOCOS:
-    if b[0] == "SEC": secoes.append((b[1], t)); xf_next = .35; continue
+    if b[0] == "SEC": secoes.append((b[1], t)); xf_next = XS; continue
     if b[0] == "B":
-        _, s, p, d, o = b; x = o.get("xf", xf_next); xf_next = 0
+        _, s, p, d, o = b; x = max(xf_next, XS if s in ("foto", "fim") else XF) if planos else 0; xf_next = 0
         planos.append([t, t + d, s, p, x])
         if s not in ("foto", "fim"): sons.append((s, p, d, t))
         t += d
     else:
         _, s, a, e, cortes, etq = b; d = e - a
         if falas: t += G
-        x = xf_next; xf_next = 0
+        x = max(xf_next, XF); xf_next = 0
         falas.append((s, a, e, t)); marcas = sorted(cortes); cur = 0.0; first = True
         for off, cd, cs, cp in marcas + [(d, 0, None, 0)]:
-            if off > cur + 1e-3: planos.append([t + cur, t + off, s, a + cur, x if first else 0]); first = False
-            if cs: planos.append([t + off, t + off + cd, cs, cp, x if first and off == 0 else 0]); first = False
+            if off > cur + 1e-3: planos.append([t + cur, t + off, s, a + cur, x if first else XF]); first = False
+            if cs: planos.append([t + off, t + off + cd, cs, cp, x if first and off == 0 else XF]); first = False
             cur = max(cur, off + cd)
         for nome, X, Y, dl, du in etq: tags.append((nome, X, Y, t + dl, du))
         t += d
@@ -78,8 +78,8 @@ def poe(x, T, fade):
     f = int(fade * SR); 
     if len(x) > 2 * f and f: x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
     i0 = int(T * SR); mix[i0:i0 + len(x)] += x[:n - i0]
-for s, a, e, T in falas: poe(nivel(pega(s, a, e - a), 0.11), T, .03)
-for s, p, d, T in sons: poe(nivel(pega(s, p, d), 0.035), T, .15)
+for s, a, e, T in falas: poe(nivel(pega(s, a, e - a), 0.11), T, .12)
+for s, p, d, T in sons: poe(nivel(pega(s, p, d), 0.035), T, .5)
 o = wave.open("seg2/mix.wav", "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR)
 o.writeframes((np.clip(mix[:int(DUR * SR)], -1, 1) * 32767).astype(np.int16).tobytes()); o.close()
 # --- 4. legendas
@@ -131,7 +131,7 @@ fg.append(f"{cur}ass=seg2/leg.ass:fontsdir=/usr/share/fonts/opentype/inter,fade=
 fg.append(f"[1:a]afade=t=out:st={DUR - 1.5:.3f}:d=1.5,loudnorm=I=-14:TP=-1.0:LRA=11,aresample=48000,aformat=channel_layouts=stereo[aout]")
 open("seg2/final.txt", "w").write(";".join(fg))
 run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", "seg2/final.txt", "-map", "[vout]", "-map", "[aout]", "-t", f"{DUR:.3f}",
-     "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "10M", "-bufsize", "20M", "-profile:v", "high", "-pix_fmt", "yuv420p",
+     "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-maxrate", "4.2M", "-bufsize", "8M", "-profile:v", "high", "-pix_fmt", "yuv420p",
      "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-r", "30",
      "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT])
 print("ok", OUT, round(DUR, 2))
