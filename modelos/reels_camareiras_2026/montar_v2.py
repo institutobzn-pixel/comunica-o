@@ -64,7 +64,8 @@ for i in range(1, len(planos)):
     cur = f"[j{i}]"
 fg.append(f"{cur}trim=0:{DUR:.3f},setpts=PTS-STARTPTS[out]")
 open("seg2/junta.txt", "w").write(";".join(fg))
-run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", "seg2/junta.txt", "-map", "[out]", *ENC, "seg2/base.mp4"])
+if not (os.environ.get("SKIP") and os.path.exists("seg2/base.mp4")):
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", "seg2/junta.txt", "-map", "[out]", *ENC, "seg2/base.mp4"])
 # --- 3. áudio: vozes e som ambiente originais, apenas nivelados (sem filtro)
 SR = 48000; n = int(DUR * SR) + SR; mix = np.zeros(n, np.float32)
 def pega(s, a, d):
