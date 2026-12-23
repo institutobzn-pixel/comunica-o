@@ -1,4 +1,4 @@
-"""Cartão de Boas Festas (Natal 2026 + Ano Novo 2027) para enviar no WhatsApp e no status.
+"""Cartão de Boas Festas para os VOLUNTÁRIOS (Natal 2026 + Ano Novo 2027), para enviar no WhatsApp e no status.
 Cores e letra do Instituto (azul-marinho do logo #0B2058, fonte Inter como no logo) com dourado; foto real do Unsplash (sem IA, sem pessoas); Números 6:24.
 Saídas: cartão 1080x1350 e status 1080x1920. Uso: python3 render.py <pasta_saida>"""
 import sys, pathlib
@@ -16,6 +16,6 @@ with sync_playwright() as p:
         f = OUT / "_p.html"; f.write_text(h)
         pg = b.new_page(viewport={"width": 1080, "height": v["H"]}); pg.goto(f.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(500)
         pg.screenshot(path=str(OUT / "_p.png")); pg.close(); f.unlink()
-        Image.open(OUT / "_p.png").convert("RGB").save(OUT / f"boas-festas-2026-whatsapp-{nome}.jpg", quality=95, subsampling=0)
+        Image.open(OUT / "_p.png").convert("RGB").save(OUT / f"boas-festas-2026-voluntarios-{nome}.jpg", quality=95, subsampling=0)
     (OUT / "_p.png").unlink(); b.close()
 print("ok")
