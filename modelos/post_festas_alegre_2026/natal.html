@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>__CSS__
+.tit{font-family:PF;font-style:italic;font-weight:700;font-size:150px;line-height:1;color:#d62839;text-shadow:0 6px 0 rgba(214,40,57,.12)}
+</style></head><body>
+<svg id="g" width="1080" height="__H__"></svg>
+<div class="c" style="top:__T1__px"><div class="lab">INSTITUTO BRASA ZONA NORTE</div><div class="tit" style="margin-top:14px">Feliz Natal!</div></div>
+<div class="c" style="top:__T2__px;padding:0 90px"><div class="ver">“Porque um menino nos nasceu,<br>um filho se nos deu.”</div><div class="ref">ISAÍAS 9:6</div></div>
+<div class="band"><p>Que o amor de Jesus encha de alegria,<br>paz e esperança cada lar!</p><img src="__LI__"></div>
+<script>
+// enfeites desenhados (bolas penduradas e estrela de Belém) — sem IA, sem fotos
+const g=document.getElementById('g'),NS='http://www.w3.org/2000/svg';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e}
+const SC=__SC__, SY=__SY__;
+// raios suaves atrás da estrela
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2;el('path',{d:`M540 ${SY} L${540+Math.cos(a-.08)*330} ${SY+Math.sin(a-.08)*330} L${540+Math.cos(a+.08)*330} ${SY+Math.sin(a+.08)*330} Z`,fill:'#ffc83d',opacity:.13})}
+const st=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,R=i%2?40*SC:96*SC;st.push((540+Math.cos(a)*R).toFixed(1)+','+(SY+Math.sin(a)*R).toFixed(1))}
+el('polygon',{points:st.join(' '),fill:'#ffc83d',stroke:'#e0961a','stroke-width':4,'stroke-linejoin':'round'});
+// bolas penduradas
+const B=__BOLAS__, cor={r:'#d62839',g:'#1e9e6a',a:'#ffc83d',b:'#1f4fd8'};
+for(const [x,L,R,c] of B){
+  el('line',{x1:x,y1:0,x2:x,y2:L,stroke:'#c9a24a','stroke-width':2.5});
+  el('rect',{x:x-R*.28,y:L-4,width:R*.56,height:R*.38,rx:4,fill:'#c9a24a'});
+  el('circle',{cx:x,cy:L+R+R*.25,r:R,fill:cor[c]});
+  el('path',{d:`M${x-R*.82} ${L+R*1.1} Q ${x} ${L+R*1.45} ${x+R*.82} ${L+R*1.1}`,fill:'none',stroke:'#fff',opacity:.55,'stroke-width':4});
+  el('circle',{cx:x-R*.35,cy:L+R*.85,r:R*.2,fill:'#fff',opacity:.6})}
+</script></body></html>

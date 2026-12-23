@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>__CSS__
+.ano{font:900 __FA__px/1 IDB;letter-spacing:-.03em}
+.ano span:nth-child(1){color:#1f4fd8}.ano span:nth-child(2){color:#ffb703}.ano span:nth-child(3){color:#f0545c}.ano span:nth-child(4){color:#16b39a}
+.tit{font-family:PF;font-style:italic;font-weight:700;font-size:112px;line-height:1;color:#0d2266}
+</style></head><body>
+<svg id="g" width="1080" height="__H__"></svg>
+<div class="c" style="top:__T0__px"><div class="lab">INSTITUTO BRASA ZONA NORTE</div></div>
+<div class="c" style="top:__T1__px"><div class="ano"><span>2</span><span>0</span><span>2</span><span>7</span></div></div>
+<div class="c" style="top:__T2__px"><div class="tit">Feliz Ano Novo!</div></div>
+<div class="c" style="top:__T3__px;padding:0 90px"><div class="ver">“As suas misericórdias não têm fim;<br>renovam-se cada manhã.”</div><div class="ref">LAMENTAÇÕES 3:22-23</div></div>
+<div class="band"><p>Que 2027 seja um ano de novos começos,<br>fé e muitas conquistas!</p><img src="__LI__"></div>
+<script>
+// serpentinas e estrelinhas desenhadas — sem IA, sem fotos
+const g=document.getElementById('g'),NS='http://www.w3.org/2000/svg';
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e}
+const cores=['#1f4fd8','#ffb703','#f0545c','#16b39a'];
+for(const [d,c] of __SERP__)el('path',{d,fill:'none',stroke:cores[c],'stroke-width':12,'stroke-linecap':'round',opacity:.9});
+function estrela(x,y,R,c){const p=[];for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=i%2?R*.38:R;p.push((x+Math.cos(a)*r).toFixed(1)+','+(y+Math.sin(a)*r).toFixed(1))}el('polygon',{points:p.join(' '),fill:cores[c]})}
+for(const [x,y,R,c] of __EST__)estrela(x,y,R,c);
+</script></body></html>
