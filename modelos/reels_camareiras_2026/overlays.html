@@ -15,10 +15,12 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font
 .chip{position:absolute;left:60px;top:150px;display:flex;align-items:center;gap:20px;background:rgba(11,32,88,.88);border-left:6px solid #e9c56a;padding:20px 30px 20px 26px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .chip b{font:800 44px ID;color:#e9c56a;letter-spacing:.02em}
 .chip span{font:500 32px Inter;color:#fff;letter-spacing:.04em}
-.tag{position:absolute;background:#fff;color:#0b2058;border-radius:10px;padding:16px 26px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.tag b{display:block;font:800 40px/1.1 ID}
-.tag span{display:block;font:500 25px/1.3 Inter;color:#3a4b7a;margin-top:4px}
-.tag:before{content:"";position:absolute;top:0;bottom:0;width:6px;background:#e9c56a;left:0;border-radius:10px 0 0 10px}
+.nome{position:absolute;display:flex;align-items:center}
+.tag{position:relative;background:#0b2058;color:#fff;border-radius:12px;padding:18px 28px 18px 30px;border:3px solid #fff;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.tag b{display:block;font:800 46px/1.08 ID;white-space:nowrap}
+.tag span{display:block;font:500 27px/1.3 Inter;color:#dfe6fb;margin-top:6px;white-space:nowrap}
+.tag:before{content:"";position:absolute;left:30px;right:30px;bottom:-3px;height:5px;background:#e9c56a;border-radius:3px}
+.nome svg{width:96px;height:60px;margin-left:8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
 .seta{position:absolute;width:0;height:0}
 .tit .l1{font:700 30px Inter;letter-spacing:.34em;color:#e9c56a}
 .tit .l2{font:800 112px/0.98 ID;letter-spacing:-.025em;margin-top:18px}
@@ -40,15 +42,11 @@ titulo:`<div style="position:absolute;inset:0;background:linear-gradient(180deg,
 dia1:`<div class="chip"><b>DIA 1 · 16/12</b><span>INSTITUTO BZN</span></div>`,
 dia2:`<div class="chip"><b>DIA 2 · 17/12</b><span>INSTITUTO BZN</span></div>`,
 dia3:`<div class="chip"><b>DIA 3 · 18/12</b><span>HOTEL MASTER</span></div>`,
-marisa_p:`<div class="tag" style="left:600px;top:520px"><b>Marisa Pinheiro</b><span>Governanta · Rede Master</span></div>
- <svg class="seta" style="left:520px;top:560px;width:80px;height:60px" viewBox="0 0 80 60"><path d="M78 30 H12 M30 10 L10 30 L30 50" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-aluna:`<div class="tag" style="left:620px;top:480px"><b>Marisa</b><span>Aluna do curso</span></div>
- <svg class="seta" style="left:540px;top:510px;width:80px;height:60px" viewBox="0 0 80 60"><path d="M78 30 H12 M30 10 L10 30 L30 50" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-entrevista:`<div class="tag" style="left:40px;top:330px"><b>Roberto Snel</b><span>Gerente de Relacionamentos<br>Rede Master</span></div>
- <svg class="seta" style="left:150px;top:478px;width:60px;height:90px" viewBox="0 0 60 90"><path d="M30 2 V78 M10 58 L30 80 L50 58" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
- <div class="tag" style="right:40px;top:520px"><b>Diretora</b><span>Instituto BZN</span></div>
- <svg class="seta" style="left:830px;top:640px;width:60px;height:90px" viewBox="0 0 60 90"><path d="M30 2 V78 M10 58 L30 80 L50 58" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-vitoria:`<div class="tag" style="left:60px;top:250px"><b>Vitória</b><span>Aluna da turma piloto</span></div>`,
+marisa_p:`<div class="nome" style="left:20px;top:290px"><div class="tag"><b>Marisa Pinheiro</b><span>Governanta<br>Rede Master</span></div><svg viewBox="0 0 96 60" style="align-self:flex-end;margin-bottom:-46px;transform:rotate(32deg)"><path d="M4 30 H84 M64 10 L86 30 L64 50" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,
+aluna:`<div class="nome" style="left:30px;top:640px"><div class="tag"><b>Marisa</b><span>Aluna do curso</span></div><svg viewBox="0 0 96 60"><path d="M4 30 H84 M64 10 L86 30 L64 50" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,
+roberto:`<div class="nome" style="left:40px;top:640px"><div class="tag"><b>Roberto Snel</b><span>Gerente de Relacionamentos<br>Rede Master</span></div><svg viewBox="0 0 96 60"><path d="M4 30 H84 M64 10 L86 30 L64 50" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,
+diretora:`<div class="nome" style="left:40px;top:560px"><div class="tag"><b>Diretora</b><span>Instituto BZN</span></div><svg viewBox="0 0 96 60"><path d="M4 30 H84 M64 10 L86 30 L64 50" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,
+vitoria:`<div class="nome" style="left:30px;top:700px"><div class="tag"><b>Vitória</b><span>Aluna da turma piloto</span></div><svg viewBox="0 0 96 60"><path d="M4 30 H84 M64 10 L86 30 L64 50" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`,
 fim:`<div id="fim"></div>
  <div class="c" style="top:300px;font:700 28px Inter;letter-spacing:.34em;color:#e9c56a">UMA PARCERIA</div>
  <div class="logos"><div class="lg"><img src="${M}/logo-branca.png"></div><div class="x">+</div><div class="lg"><img src="${M}/logo-master-hoteis.png" style="width:300px;border-radius:50%"></div></div>

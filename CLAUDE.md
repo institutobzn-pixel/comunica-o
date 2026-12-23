@@ -8,6 +8,7 @@
   3. enviar o arquivo na conversa;
   4. avisar: "Canva → Uploads → 3 pontinhos → Baixar".
 - Nunca inventar falas, sobrenomes ou informações. Não trocar quem disse o quê. Não usar pessoas geradas por IA.
+- Nomes na tela: sempre do lado esquerdo da pessoa, com seta apontando para ela e sem cobrir rosto ou corpo. Etiqueta azul-marinho do Instituto (#0B2058) com texto branco e fio dourado (modelo em `modelos/reels_camareiras_2026/overlays.html`). Se a pessoa estiver no meio, a etiqueta fica à esquerda, acima da cabeça, com seta inclinada.
 - Transições suaves. Quando pedirem para "não mexer na qualidade", não aplicar filtro, correção de cor nem IA.
 
 ## Material em qualidade máxima (combinado com a equipe)
