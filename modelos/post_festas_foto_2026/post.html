@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"IDL";font-weight:200;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-Light.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf")}
+@font-face{font-family:"PF";font-style:italic;font-weight:400 900;src:url("__PF__") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:__H__px;overflow:hidden}
+body{background:#0a1b55;position:relative;color:#fff}
+.bg{position:absolute;inset:0;background:url("__FOTO__") __POS__ / cover no-repeat;filter:__FILTRO__}
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,70,.78) 0%,rgba(8,22,70,.15) 22%,rgba(8,22,70,0) 38%,rgba(8,22,70,.55) 55%,rgba(8,22,70,.93) 72%,#081646 100%)}
+.ov2{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,34,102,.25),rgba(13,34,102,0) 40%,rgba(13,34,102,0) 60%,rgba(13,34,102,.25))}
+.c{position:absolute;left:0;right:0;text-align:center}
+.logo img{height:__LH__px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.fio{width:90px;height:3px;margin:22px auto 0;background:linear-gradient(90deg,#b8862b,#f7e3a1,#b8862b)}
+.ouro{background:linear-gradient(180deg,#fbeec0 0%,#e9c56a 45%,#c9973a 75%,#f2d88a 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.tit{font-family:PF;font-style:italic;font-weight:600;font-size:__FT__px;line-height:1.05;padding-bottom:.08em}
+.ano{font:200 __FA__px/1 IDL;letter-spacing:-.03em}
+.sub{font:600 24px Inter;letter-spacing:.3em;color:#e9c56a}
+.ver{font-family:PF;font-style:italic;font-weight:400;font-size:42px;line-height:1.35;color:#fff}
+.ref{font:600 22px Inter;letter-spacing:.24em;color:#e9c56a;margin-top:12px}
+.txt{font:500 30px/1.45 Inter;color:#dbe4ff;margin-top:26px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/>
+<feComponentTransfer><feFuncR type="table" tableValues="0.03 0.10 0.85 1"/><feFuncG type="table" tableValues="0.09 0.16 0.70 0.95"/><feFuncB type="table" tableValues="0.27 0.42 0.35 0.80"/></feComponentTransfer></filter></svg>
+<div class="bg"></div><div class="ov"></div><div class="ov2"></div>
+<div class="c logo" style="top:__TL__px"><img src="__LI__"><div class="fio"></div></div>
+<div class="c" style="top:__TB__px;padding:0 90px">__CORPO__</div>
+</body></html>
