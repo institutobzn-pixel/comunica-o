@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"ID";font-weight:800;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf")}
+@font-face{font-family:"ID";font-weight:700;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-Bold.otf")}
+@font-face{font-family:"ID";font-weight:300;src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-Light.otf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("file:///usr/share/fonts/opentype/inter/Inter-Medium.otf")}
+@font-face{font-family:"Inter";font-weight:700;src:url("file:///usr/share/fonts/opentype/inter/Inter-Bold.otf")}
+@font-face{font-family:"PF";font-style:italic;src:url("__M__/PlayfairDisplay-Italic.woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Inter;color:#fff}
+.c{position:absolute;left:0;right:0;text-align:center}
+.ouro{background:linear-gradient(180deg,#fbeec0,#e9c56a 50%,#c9973a);-webkit-background-clip:text;color:transparent}
+.sh{filter:drop-shadow(0 4px 18px rgba(0,0,0,.55))}
+.frase{font:800 104px/1.02 ID;letter-spacing:-.025em;padding:0 70px}
+.frase small{display:block;font:300 50px/1.2 ID;letter-spacing:0;margin-bottom:14px;color:#fff}
+.chip{position:absolute;left:60px;top:150px;display:flex;align-items:center;gap:20px;background:rgba(11,32,88,.88);border-left:6px solid #e9c56a;padding:20px 30px 20px 26px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.chip b{font:800 44px ID;color:#e9c56a;letter-spacing:.02em}
+.chip span{font:500 32px Inter;color:#fff;letter-spacing:.04em}
+.nome{position:absolute;display:flex;align-items:center}
+.tag{position:relative;background:#0b2058;color:#fff;border-radius:10px;padding:12px 20px 13px 20px;border:2px solid #fff;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.tag b{display:block;font:800 34px/1.08 ID;white-space:nowrap}
+.tag span{display:block;font:500 21px/1.3 Inter;color:#dfe6fb;margin-top:4px;white-space:nowrap}
+.tag:before{content:"";position:absolute;left:20px;right:20px;bottom:-2px;height:4px;background:#e9c56a;border-radius:3px}
+.nome svg{width:96px;height:60px;margin-left:8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.seta{position:absolute;width:0;height:0}
+.tit .l1{font:700 30px Inter;letter-spacing:.34em;color:#e9c56a}
+.tit .l2{font:800 112px/0.98 ID;letter-spacing:-.025em;margin-top:18px}
+.tit .l3{font:italic 46px PF;color:#fff;margin-top:22px}
+.fio{width:110px;height:4px;margin:26px auto;background:linear-gradient(90deg,#b8862b,#f7e3a1,#b8862b)}
+#fim{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#16307a 0%,#0b2058 55%,#06143a 100%)}
+.logos{position:absolute;top:560px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:70px}
+.logos .x{font:300 70px ID;color:#e9c56a}
+.lg{width:330px;height:330px;display:flex;align-items:center;justify-content:center}
+.lg img{max-width:330px;max-height:330px}
+</style></head><body><div id="root"></div><script>
+const M="__M__";
+const O={titulo2:`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,32,88,.0) 20%,rgba(11,32,88,.82) 45%,rgba(11,32,88,.9) 75%,rgba(11,32,88,.6) 100%)"></div>
+ <div class="c sh" style="top:760px"><div style="font:700 32px Inter;letter-spacing:.34em;color:#e9c56a">INSTITUTO BZN &amp; REDE MASTER</div>
+ <div style="font:800 150px/0.9 ID;letter-spacing:-.03em;margin-top:34px;color:#fff">CURSO DE</div>
+ <div class="ouro" style="font:800 150px/0.95 ID;letter-spacing:-.03em">CAMAREIRAS</div>
+ <div class="fio"></div><div style="font:italic 50px PF;color:#fff">16, 17 e 18 de dezembro</div></div>`,
+
+tag_marisa_p:`<div class="nome" id="t"><div class="tag"><b>Marisa Pinheiro</b><span>Governanta · Rede Master</span></div></div>`,
+tag_aluna:`<div class="nome" id="t"><div class="tag"><b>Marisa</b><span>Aluna do curso</span></div></div>`,
+tag_juliana:`<div class="nome" id="t"><div class="tag"><b>Juliana</b><span>Aluna do curso</span></div></div>`,
+tag_roberto:`<div class="nome" id="t"><div class="tag"><b>Roberto Snel</b><span>Gerente de Relacionamentos<br>Rede Master</span></div></div>`,
+tag_diretora:`<div class="nome" id="t"><div class="tag"><b>Diretora</b><span>Instituto BZN</span></div></div>`,
+tag_vitoria:`<div class="nome" id="t"><div class="tag"><b>Vitória</b><span>Aluna da turma piloto</span></div></div>`,
+parabens:`<div class="c" style="top:300px"><div style="font:700 28px Inter;letter-spacing:.34em;color:#e9c56a">18/12 · HOTEL MASTER</div><div class="ouro sh" style="font:800 96px/1.02 ID;letter-spacing:-.02em;margin-top:18px">Parabéns,<br>turma!</div></div>`,
+f1:`<div class="c frase sh" style="top:1240px"><span class="ouro">Três dias</span><br>de aprendizado.</div>`,
+f2:`<div class="c frase sh" style="top:1240px">Muitas<br><span class="ouro">experiências.</span></div>`,
+f3:`<div class="c frase sh" style="top:1240px">Novas<br><span class="ouro">oportunidades.</span></div>`,
+titulo:`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,32,88,0) 35%,rgba(11,32,88,.85) 62%,rgba(11,32,88,.95) 100%)"></div>
+ <div class="c tit sh" style="top:1150px"><div class="l1">CURSO DE</div><div class="l2 ouro">Formação de<br>Camareiras</div><div class="fio"></div><div class="l3">Instituto BZN &amp; Rede Master · 16 a 18/12</div></div>`,
+dia1:`<div class="chip"><b>DIA 1 · 16/12</b><span>INSTITUTO BZN</span></div>`,
+dia2:`<div class="chip"><b>DIA 2 · 17/12</b><span>INSTITUTO BZN</span></div>`,
+dia3:`<div class="chip"><b>DIA 3 · 18/12</b><span>HOTEL MASTER</span></div>`,
+marisa_p:`<div class="nome" style="left:30px;top:360px"><div class="tag"><b>Marisa Pinheiro</b><span>Governanta<br>Rede Master</span></div></div>`,
+aluna:`<div class="nome" style="left:190px;top:640px"><div class="tag"><b>Marisa</b><span>Aluna do curso</span></div></div>`,
+roberto:`<div class="nome" style="left:40px;top:640px"><div class="tag"><b>Roberto Snel</b><span>Gerente de Relacionamentos<br>Rede Master</span></div></div>`,
+diretora:`<div class="nome" style="left:40px;top:560px"><div class="tag"><b>Diretora</b><span>Instituto BZN</span></div></div>`,
+vitoria:`<div class="nome" style="left:30px;top:700px"><div class="tag"><b>Vitória</b><span>Aluna da turma piloto</span></div></div>`,
+fim:`<div id="fim"></div>
+ <div class="c" style="top:300px;font:700 28px Inter;letter-spacing:.34em;color:#e9c56a">UMA PARCERIA</div>
+ <div class="logos"><div class="lg"><img src="${M}/logo-branca.png"></div><div class="x">+</div><div class="lg"><img src="${M}/logo-master-hoteis.png" style="width:300px;border-radius:50%"></div></div>
+ <div class="c" style="top:930px;font:500 30px Inter;color:#cfd8f2;display:flex;justify-content:center;gap:250px"><span>Instituto BZN</span><span>Master Hotéis</span></div>
+ <div class="fio" style="position:absolute;top:1060px;left:485px;margin:0"></div>
+ <div class="c" style="top:1140px;font:800 78px/1.08 ID;letter-spacing:-.02em;padding:0 80px">Conhecimento que<br><span class="ouro">abre portas.</span></div>
+ <div class="c" style="top:1360px;font:italic 50px PF;color:#fff">Parcerias que transformam vidas.</div>
+ <div class="c" style="top:1680px;font:500 28px Inter;letter-spacing:.14em;color:#9fb0dc">@INSTITUTOBZN</div>`
+};
+document.getElementById("root").innerHTML=O[location.hash.slice(1)];
+</script></body></html>

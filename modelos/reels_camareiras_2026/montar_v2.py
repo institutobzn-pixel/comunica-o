@@ -8,10 +8,10 @@ import sys, os, json, subprocess, wave, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib
 R = importlib.import_module(os.environ.get("ROTEIRO", "roteiro_v2")); BLOCOS, FRASES, G = R.BLOCOS, R.FRASES, R.G
-TITULO = getattr(R, "TITULO", ("titulo", 7.15, 2.6))
+TITULO = getattr(R, "TITULO", ("titulo", 7.15, 2.6)); BRANCO = getattr(R, "BRANCO", False); ARQS = getattr(R, "ARQS", {})
 W = sys.argv[1]; OUT = os.path.abspath(sys.argv[2]); os.chdir(W); SEG = os.environ.get("SEG", "seg2"); os.makedirs(SEG, exist_ok=True)
 def run(a): subprocess.run(a, check=True)
-def arq(s): return f"src/{s}.mov" if s.startswith("m") and s[1:].isdigit() else f"src/{s}.mp4"
+def arq(s): return ARQS.get(s) or (f"src/{s}.mov" if s.startswith("m") and s[1:].isdigit() else f"src/{s}.mp4")
 AZUL = "0x0B2058"; ENC = ["-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "-r", "30", "-an"]
 # --- 1. linha do tempo
 planos, falas, sons, tags, secoes = [], [], [], [], []   # planos: (t0, t1, fonte, entrada, xf)
@@ -105,7 +105,8 @@ for i, (s0, e0, w) in enumerate(legs):
     grp.append((s0, e0, w)); nx = legs[i + 1] if i + 1 < len(legs) else None
     if w[-1:] in ",.!?" or len(grp) >= 3 or nx is None or nx[0] - e0 > .45:
         fim = min(nx[0] - .02, grp[-1][1] + .3) if nx else grp[-1][1] + .3
-        txt = " ".join(("{\\c&H006AC5E9&}" + x.upper() + "{\\c&H00FFFFFF&}") if x.lower().strip(",.!?") in CHAVE else x.upper() for _, _, x in grp)
+        COR = "{\\c&H00FFFFFF&}" if BRANCO else "{\\c&H006AC5E9&}"
+        txt = " ".join((COR + x.upper() + "{\\c&H00FFFFFF&}") if x.lower().strip(",.!?") in CHAVE else x.upper() for _, _, x in grp)
         ev.append((grp[0][0], fim, txt)); grp = []
 open(f"{SEG}/leg.ass", "w").write("""[Script Info]
 ScriptType: v4.00+
@@ -127,8 +128,10 @@ TXT += [(nm, X, Y, t0, d) for nm, X, Y, t0, d in tags]
 ins = ["-i", f"{SEG}/base.mp4", "-i", f"{SEG}/mix.wav"]; fg = []; cur = "[0:v]"; k = 2
 for nome, X, Y, t0, d in TXT:
     ins += ["-loop", "1", "-t", f"{d:.3f}", "-i", f"ov/{nome}.png"]
-    fg.append(f"[{k}:v]format=rgba,fade=in:st=0:d=0.25:alpha=1,fade=out:st={d - 0.25:.3f}:d=0.25:alpha=1,setpts=PTS+{t0:.3f}/TB[o{k}]")
-    fg.append(f"{cur}[o{k}]overlay={X}:{Y}:eof_action=pass[v{k}]"); cur = f"[v{k}]"; k += 1
+    tg = nome.startswith("tag_"); fd = 0.6 if tg else 0.25
+    fg.append(f"[{k}:v]format=rgba,fade=in:st=0:d={fd}:alpha=1,fade=out:st={d - fd:.3f}:d={fd}:alpha=1,setpts=PTS+{t0:.3f}/TB[o{k}]")
+    xe = (f"'{X}-70*(pow(max(0,1-(t-{t0:.3f})/0.6),3)+pow(max(0,(t-{t0 + d - 0.6:.3f})/0.6),3))'" if tg else str(X))
+    fg.append(f"{cur}[o{k}]overlay=x={xe}:y={Y}:eof_action=pass[v{k}]"); cur = f"[v{k}]"; k += 1
 fg.append(f"{cur}ass={SEG}/leg.ass:fontsdir=/usr/share/fonts/opentype/inter,fade=in:st=0:d=0.3,fade=out:st={DUR - 1.2:.3f}:d=1.2,"
           f"trim=0:{DUR:.3f},format=yuv420p[vout]")
 fg.append(f"[1:a]afade=t=out:st={DUR - 1.5:.3f}:d=1.5,loudnorm=I=-14:TP=-1.0:LRA=11,aresample=48000,aformat=channel_layouts=stereo[aout]")

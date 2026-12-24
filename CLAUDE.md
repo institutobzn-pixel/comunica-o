@@ -9,6 +9,8 @@
   4. avisar: "Canva → Uploads → 3 pontinhos → Baixar".
 - Nunca inventar falas, sobrenomes ou informações. Não trocar quem disse o quê. Não usar pessoas geradas por IA.
 - Nomes na tela: sempre do lado esquerdo da pessoa, SEM seta, sem cobrir rosto ou corpo. Etiqueta pequena, azul-marinho do Instituto (#0B2058), com texto branco, contorno branco e fio dourado (modelo em `modelos/reels_camareiras_2026/overlays.html`). Se a pessoa estiver no meio, a etiqueta fica à esquerda, um pouco acima da cabeça.
+- Nomes conhecidos: Adriana (diretora do Instituto BZN); Roberto Snel (gerente de relacionamentos da Rede Master); Marisa Pinheiro (governanta da Rede Master).
+- Textos dos vídeos: tudo em branco (sem dourado), letra Inter. Nomes grandes, entrando e saindo devagar.
 - Transições suaves. Quando pedirem para "não mexer na qualidade", não aplicar filtro, correção de cor nem IA.
 
 ## Material em qualidade máxima (combinado com a equipe)
