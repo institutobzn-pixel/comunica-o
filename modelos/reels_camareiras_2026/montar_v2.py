@@ -6,8 +6,10 @@ Pasta de trabalho: src/{n1,n2a,n2b,n2c,canva}.mp4, src/m1..m6.mov, src/foto.jpg,
 Uso: python3 montar_v2.py <pasta_trabalho> <saida.mp4>"""
 import sys, os, json, subprocess, wave, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from roteiro_v2 import BLOCOS, FRASES, G
-W = sys.argv[1]; OUT = os.path.abspath(sys.argv[2]); os.chdir(W); os.makedirs("seg2", exist_ok=True)
+import importlib
+R = importlib.import_module(os.environ.get("ROTEIRO", "roteiro_v2")); BLOCOS, FRASES, G = R.BLOCOS, R.FRASES, R.G
+TITULO = getattr(R, "TITULO", ("titulo", 7.15, 2.6))
+W = sys.argv[1]; OUT = os.path.abspath(sys.argv[2]); os.chdir(W); SEG = os.environ.get("SEG", "seg2"); os.makedirs(SEG, exist_ok=True)
 def run(a): subprocess.run(a, check=True)
 def arq(s): return f"src/{s}.mov" if s.startswith("m") and s[1:].isdigit() else f"src/{s}.mp4"
 AZUL = "0x0B2058"; ENC = ["-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "-r", "30", "-an"]
@@ -40,7 +42,7 @@ planos[-1][1] = DUR
 # --- 2. planos de vídeo (sem filtro de cor, sem nitidez, sem zoom)
 for i, (t0, t1, s, p, _) in enumerate(planos):
     x = planos[i + 1][4] if i + 1 < len(planos) else 0
-    d = t1 - t0 + x; seg = f"seg2/p{i:03d}.mp4"
+    d = t1 - t0 + x; seg = f"{SEG}/p{i:03d}.mp4"
     if os.environ.get("SKIP") and os.path.exists(seg): continue
     if s == "fim":
         run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{d:.3f}", "-i", "ov/fim.png", "-vf", "format=yuv420p,setsar=1", *ENC, seg]); continue
@@ -56,16 +58,16 @@ for i, (t0, t1, s, p, _) in enumerate(planos):
               "fps=30,setsar=1,tpad=stop_mode=clone:stop_duration=5[v]")
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{p:.3f}", "-i", arq(s), "-filter_complex", fc, "-map", "[v]", "-t", f"{d:.3f}", *ENC, seg])
 ins = []; fg = []; cur = "[s0]"
-for i in range(len(planos)): ins += ["-i", f"seg2/p{i:03d}.mp4"]; fg.append(f"[{i}:v]settb=1/30000,setpts=PTS-STARTPTS[s{i}]")
+for i in range(len(planos)): ins += ["-i", f"{SEG}/p{i:03d}.mp4"]; fg.append(f"[{i}:v]settb=1/30000,setpts=PTS-STARTPTS[s{i}]")
 for i in range(1, len(planos)):
     x = planos[i][4]; t0 = planos[i][0]
     if x: fg.append(f"{cur}[s{i}]xfade=transition=fade:duration={x}:offset={t0:.3f},settb=1/30000[j{i}]")
     else: fg.append(f"{cur}[s{i}]concat=n=2:v=1:a=0,settb=1/30000[j{i}]")
     cur = f"[j{i}]"
 fg.append(f"{cur}trim=0:{DUR:.3f},setpts=PTS-STARTPTS[out]")
-open("seg2/junta.txt", "w").write(";".join(fg))
-if not (os.environ.get("SKIP") and os.path.exists("seg2/base.mp4")):
-    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", "seg2/junta.txt", "-map", "[out]", *ENC, "seg2/base.mp4"])
+open(f"{SEG}/junta.txt", "w").write(";".join(fg))
+if not (os.environ.get("SKIP") and os.path.exists(f"{SEG}/base.mp4")):
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", f"{SEG}/junta.txt", "-map", "[out]", *ENC, f"{SEG}/base.mp4"])
 # --- 3. áudio: vozes e som ambiente originais, apenas nivelados (sem filtro)
 SR = 48000; n = int(DUR * SR) + SR; mix = np.zeros(n, np.float32)
 def pega(s, a, d):
@@ -81,7 +83,7 @@ def poe(x, T, fade):
     i0 = int(T * SR); mix[i0:i0 + len(x)] += x[:n - i0]
 for s, a, e, T in falas: poe(nivel(pega(s, a, e - a), 0.11), T, .12)
 for s, p, d, T in sons: poe(nivel(pega(s, p, d), 0.035), T, .5)
-o = wave.open("seg2/mix.wav", "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR)
+o = wave.open(f"{SEG}/mix.wav", "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR)
 o.writeframes((np.clip(mix[:int(DUR * SR)], -1, 1) * 32767).astype(np.int16).tobytes()); o.close()
 # --- 4. legendas
 EXTRA = {"n2a": [("Meu", 164.32, 164.60), ("nome", 164.60, 164.78), ("é", 164.78, 164.92)]}
@@ -105,7 +107,7 @@ for i, (s0, e0, w) in enumerate(legs):
         fim = min(nx[0] - .02, grp[-1][1] + .3) if nx else grp[-1][1] + .3
         txt = " ".join(("{\\c&H006AC5E9&}" + x.upper() + "{\\c&H00FFFFFF&}") if x.lower().strip(",.!?") in CHAVE else x.upper() for _, _, x in grp)
         ev.append((grp[0][0], fim, txt)); grp = []
-open("seg2/leg.ass", "w").write("""[Script Info]
+open(f"{SEG}/leg.ass", "w").write("""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
@@ -119,19 +121,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + "".join(f"Dialogue: 0,{ts(a)},{ts(b)},K,,0,0,0,,{t}\n" for a, b, t in ev))
 # --- 5. textos, nomes, legendas, saída em preto
 sec = dict(secoes); fim_t = next(p[0] for p in planos if p[2] == "fim"); foto_t = next(p[0] for p in planos if p[2] == "foto")
-TXT = [(n, 0, 0, t0, d) for n, t0, d in FRASES] + [("titulo", 0, 0, 7.15, 2.6)]
+TXT = [(n, 0, 0, t0, d) for n, t0, d in FRASES] + [(TITULO[0], 0, 0, TITULO[1], TITULO[2])]
 TXT += [(nm, 0, 0, sec[nm] + .15, 2.6) for nm in ("dia1", "dia2", "dia3")] + [("parabens", 0, 0, foto_t + .3, 3.6)]
 TXT += [(nm, X, Y, t0, d) for nm, X, Y, t0, d in tags]
-ins = ["-i", "seg2/base.mp4", "-i", "seg2/mix.wav"]; fg = []; cur = "[0:v]"; k = 2
+ins = ["-i", f"{SEG}/base.mp4", "-i", f"{SEG}/mix.wav"]; fg = []; cur = "[0:v]"; k = 2
 for nome, X, Y, t0, d in TXT:
     ins += ["-loop", "1", "-t", f"{d:.3f}", "-i", f"ov/{nome}.png"]
     fg.append(f"[{k}:v]format=rgba,fade=in:st=0:d=0.25:alpha=1,fade=out:st={d - 0.25:.3f}:d=0.25:alpha=1,setpts=PTS+{t0:.3f}/TB[o{k}]")
     fg.append(f"{cur}[o{k}]overlay={X}:{Y}:eof_action=pass[v{k}]"); cur = f"[v{k}]"; k += 1
-fg.append(f"{cur}ass=seg2/leg.ass:fontsdir=/usr/share/fonts/opentype/inter,fade=in:st=0:d=0.3,fade=out:st={DUR - 1.2:.3f}:d=1.2,"
+fg.append(f"{cur}ass={SEG}/leg.ass:fontsdir=/usr/share/fonts/opentype/inter,fade=in:st=0:d=0.3,fade=out:st={DUR - 1.2:.3f}:d=1.2,"
           f"trim=0:{DUR:.3f},format=yuv420p[vout]")
 fg.append(f"[1:a]afade=t=out:st={DUR - 1.5:.3f}:d=1.5,loudnorm=I=-14:TP=-1.0:LRA=11,aresample=48000,aformat=channel_layouts=stereo[aout]")
-open("seg2/final.txt", "w").write(";".join(fg))
-run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", "seg2/final.txt", "-map", "[vout]", "-map", "[aout]", "-t", f"{DUR:.3f}",
+open(f"{SEG}/final.txt", "w").write(";".join(fg))
+run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", f"{SEG}/final.txt", "-map", "[vout]", "-map", "[aout]", "-t", f"{DUR:.3f}",
      "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-maxrate", "4.2M", "-bufsize", "8M", "-profile:v", "high", "-pix_fmt", "yuv420p",
      "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-r", "30",
      "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT])
